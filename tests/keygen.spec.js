@@ -92,4 +92,18 @@ test.describe('PGP Key Generation', () => {
         await expect(page.locator('#error-message')).toBeHidden();
     });
 
+    test('warns when the private key has no passphrase', async ({ page }) => {
+        const hint = page.locator('#private-key-hint');
+
+        await page.fill('#options-email', 'test@example.com');
+        await page.click('#generate-keys-button');
+        await expect(hint).toHaveClass(/key-hint-warning/, { timeout: 30000 });
+        await expect(hint).toContainText('No passphrase');
+
+        await page.fill('#options-passphrase', 'correct horse battery staple');
+        await page.click('#generate-keys-button');
+        await expect(hint).not.toHaveClass(/key-hint-warning/, { timeout: 30000 });
+        await expect(hint).toHaveText('Keep this secret. Never share it with anyone.');
+    });
+
 });

@@ -152,7 +152,7 @@
 
                 <div>
                     <label for="options-passphrase">Passphrase</label>
-                    <input type="password" id="options-passphrase">
+                    <input type="password" id="options-passphrase" autocomplete="new-password">
                 </div>
             </div>
 
@@ -174,7 +174,7 @@
                         Private key
                     </label>
                 </h2>
-                <p class="key-hint">Keep this secret. Never share it with anyone.</p>
+                <p class="key-hint" id="private-key-hint">Keep this secret. Never share it with anyone.</p>
                 <textarea id="private-key-textarea" name="private-key-textarea" rows="3" cols="40" disabled
                     readonly></textarea>
                 <div class="button-holder">

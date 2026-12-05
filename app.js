@@ -19,6 +19,12 @@ const downloadPrivateKeyButton = document.querySelector("#download-private-key-b
 const downloadPublicKeyButton = document.querySelector("#download-public-key-button");
 const downloadRevocationCertificateButton = document.querySelector("#download-revocation-certificate-button");
 const errorMessage = document.querySelector("#error-message");
+const privateKeyHint = document.querySelector("#private-key-hint");
+
+// The private key hint warns when the key was generated without a passphrase.
+const PRIVATE_KEY_HINT = "Keep this secret. Never share it with anyone.";
+const PRIVATE_KEY_HINT_NO_PASSPHRASE = "⚠️ No passphrase: anyone who gets a copy of this key can use it. Keep it secret.";
+let generatingWithPassphrase = true;
 
 const showError = (msg) => {
     errorMessage.textContent = msg;
@@ -125,6 +131,9 @@ worker.onmessage = async function handleMessageFromMain(msg) {
     publicKeyTextarea.value = msg.data.publicKey;
     revocationCertificateTextarea.value = msg.data.revocationCertificate;
 
+    privateKeyHint.textContent = generatingWithPassphrase ? PRIVATE_KEY_HINT : PRIVATE_KEY_HINT_NO_PASSPHRASE;
+    privateKeyHint.classList.toggle("key-hint-warning", !generatingWithPassphrase);
+
     copyPrivateKeyButton.classList.add("copy-button");
     copyPublicKeyButton.classList.add("copy-button");
     copyRevocationCertificateButton.classList.add("copy-button");
@@ -177,6 +186,8 @@ const generateKeys = () => {
     }
 
     clearError();
+
+    generatingWithPassphrase = optionsPassphraseValue !== "";
 
     copyPrivateKeyButton.classList.remove("copy-button");
     copyPublicKeyButton.classList.remove("copy-button");
