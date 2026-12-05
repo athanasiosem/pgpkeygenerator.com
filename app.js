@@ -182,6 +182,12 @@ const generateKeys = () => {
         optionsExpirationTimeValue
     };
 
+    // The email is required: it identifies the key owner in the user ID.
+    if (optionsEmailValue === "") {
+        showError("Please enter your email address.");
+        return false;
+    }
+
     if (!optionsEmail.checkValidity()) {
         showError("Please enter a valid email address.");
         return false;

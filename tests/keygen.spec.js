@@ -58,6 +58,15 @@ test.describe('PGP Key Generation', () => {
         await expect(page.locator('#error-message')).toBeVisible();
     });
 
+    test('shows error and generates nothing when email is empty', async ({ page }) => {
+        await page.fill('#options-name', 'Test User');
+        await page.click('#generate-keys-button');
+
+        await expect(page.locator('#error-message')).toHaveText('Please enter your email address.');
+        await page.waitForTimeout(500);
+        await expect(page.locator('#private-key-textarea')).toHaveValue('');
+    });
+
     test('enables copy and download buttons after generation', async ({ page }) => {
         await page.fill('#options-name', 'Test User');
         await page.fill('#options-email', 'test@example.com');

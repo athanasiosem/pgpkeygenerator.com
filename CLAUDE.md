@@ -24,7 +24,7 @@ Run tests with:
 npm test
 ```
 
-Playwright browser tests — 9 tests covering ECC/RSA key generation, keyless generation, error display, button state, error clearing, error clearing on email input, the no-passphrase warning, and the clipboard hint. All run against a local static server (`npx serve`). No build steps or lint commands.
+Playwright browser tests — 10 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, and the clipboard hint. All run against a local static server (`npx serve`). No build steps or lint commands.
 
 ## Architecture
 
@@ -55,6 +55,7 @@ Errors (worker failure, generation error, invalid email, clipboard failure) are 
 ### Design Decisions
 
 - Blank `name` field is intentionally allowed — users may generate keys without a name.
+- `email` is required (form `required` attribute, empty-email check in `generateKeys()`, and `required: ["email"]` in the WebMCP schema) so every key has an identifying user ID.
 
 ### WebMCP Integration
 
