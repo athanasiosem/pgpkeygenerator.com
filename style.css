@@ -387,6 +387,11 @@ button:disabled {
     margin: var(--space-2) 0 0 0;
 }
 
+/* Optional intro paragraph under the page title */
+#title-holder.page-header h1 + p {
+    margin-top: var(--space-3);
+}
+
 /* List of the page's questions, linking to each answer card */
 #title-holder.page-header ul {
     margin-top: var(--space-3);

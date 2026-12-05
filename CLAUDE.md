@@ -35,7 +35,8 @@ The site is intentionally minimal with no framework or bundler:
 - **`worker.js`** — Web Worker that loads the self-hosted `openpgp.min.js` and performs the actual key generation off the main thread. Communicates with `index.html` via `postMessage`.
 - **`openpgp.min.js`** — Vendored OpenPGP.js v6.3.3. To upgrade, download the new minified build from jsDelivr and replace this file.
 - **`style.css`** — Shared stylesheet used by all pages. Two-column flexbox layout via `#main-content` wrapper (`flex: 1` each side), stacks to single column on mobile via `@media (max-width: 768px)`.
-- **`faq.html`** — FAQ page including WebMCP documentation.
+- **`faq.html`** — FAQ page, with a short WebMCP answer that links to `webmcp.html`.
+- **`webmcp.html`** — WebMCP tool page for developers: how it works, browser support, tool parameters and how to test it. Keep its parameter list in step with the `inputSchema` in `app.js`.
 - **`about-pgp-encryption.html`** — Educational page about PGP encryption.
 
 ### Key Generation Flow
