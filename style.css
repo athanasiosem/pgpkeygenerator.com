@@ -549,6 +549,13 @@ button:disabled {
     font-weight: var(--weight-semibold);
 }
 
+/* Explains that "Valid" is not proof of identity */
+.key-status-note {
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-muted);
+}
+
 /* Problems (expired, revoked, not valid) use the error colour; valid keys
    keep the normal text colour and rely on the ✅. */
 .key-status-expired,

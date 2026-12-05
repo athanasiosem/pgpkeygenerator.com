@@ -131,6 +131,14 @@ const fingerprintWithCopy = (hex) => {
     return dd;
 };
 
+// Invisible characters that can disguise a user ID: text-direction controls (which can make
+// "moc.knab" read as "bank.com"), zero-width characters and other control characters.
+const HIDDEN_CHARS = /[\u0000-\u001F\u007F-\u009F؜​-‏‪-‮⁠-⁤⁦-⁩﻿]/g;
+
+// Shows each hidden character as a visible marker such as [U+202E].
+const revealHidden = (text) =>
+    text.replace(HIDDEN_CHARS, (c) => `[U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}]`);
+
 const renderKey = async (key, index, total) => {
     const card = el("div", "faq-card faq-item key-card");
     const wasPrivate = key.isPrivate();
@@ -138,13 +146,27 @@ const renderKey = async (key, index, total) => {
 
     const primaryUser = await safely(() => key.getPrimaryUser(null), null);
     const userIDs = key.users.filter((u) => u.userID).map((u) => u.userID.userID);
-    const title = primaryUser?.user.userID?.userID || userIDs[0] || "Key without a user ID";
+    const title = revealHidden(primaryUser?.user.userID?.userID || userIDs[0] || "Key without a user ID");
     card.append(el("h2", null, total > 1 ? `${index + 1}. ${title}` : title));
+    const hasHiddenChars = userIDs.some((id) => revealHidden(id) !== id);
 
     const expiry = await safely(() => key.getExpirationTime(), null);
     const revoked = await safely(() => key.isRevoked(), false);
     const status = await statusOf(revoked, expiry, () => key.verifyPrimaryKey());
     card.append(el("p", `key-status key-status-${status.kind}`, status.text));
+    if (status.kind === "valid") {
+        card.append(el("p", "key-status-note",
+            "Valid means the key is intact and not expired or revoked. It doesn't prove who owns it: " +
+            "compare the fingerprint with the owner, in person or over the phone."));
+    }
+
+    if (hasHiddenChars) {
+        const alert = el("div", "faq-alert faq-warning");
+        alert.append(el("strong", null, "⚠️ Hidden characters in the user ID."),
+            " They are shown as [U+…] markers. Hidden characters can make a name or email address look " +
+            "like someone else's. Be careful with this key.");
+        card.append(alert);
+    }
 
     if (wasPrivate) {
         const alert = el("div", "faq-alert faq-warning");
@@ -168,7 +190,7 @@ const renderKey = async (key, index, total) => {
     if (userIDs.length > 1) {
         card.append(el("h3", null, "User IDs"));
         const list = el("ul");
-        userIDs.forEach((id) => list.append(el("li", null, id)));
+        userIDs.forEach((id) => list.append(el("li", null, revealHidden(id))));
         card.append(list);
     }
 
@@ -214,6 +236,22 @@ const friendlyReadError = (text) => {
     return "This doesn't look like a PGP key. Paste the whole key, including the -----BEGIN PGP PUBLIC KEY BLOCK----- and -----END PGP PUBLIC KEY BLOCK----- lines.";
 };
 
+// Splits pasted text into armored key blocks. It scans the text once, so even junk such as
+// thousands of BEGIN lines with no END is handled quickly. Falls back to the whole text.
+const splitKeyBlocks = (text) => {
+    const blocks = [];
+    const begin = /-----BEGIN PGP (PUBLIC|PRIVATE) KEY BLOCK-----/g;
+    let match;
+    while ((match = begin.exec(text))) {
+        const end = `-----END PGP ${match[1]} KEY BLOCK-----`;
+        const endAt = text.indexOf(end, match.index);
+        if (endAt === -1) break;
+        blocks.push(text.slice(match.index, endAt + end.length));
+        begin.lastIndex = endAt + end.length;
+    }
+    return blocks.length ? blocks : [text];
+};
+
 const inspectText = async () => {
     clearError();
     const text = keyInput.value.trim();
@@ -228,7 +266,7 @@ const inspectText = async () => {
         return;
     }
     // Several pasted key blocks are read one by one; a single block may itself hold several keys.
-    const blocks = text.match(/-----BEGIN PGP (PUBLIC|PRIVATE) KEY BLOCK-----[\s\S]*?-----END PGP \1 KEY BLOCK-----/g) || [text];
+    const blocks = splitKeyBlocks(text);
     try {
         const keys = [];
         for (const block of blocks) keys.push(...await openpgp.readKeys({ armoredKeys: block }));
@@ -276,7 +314,15 @@ keyInput.addEventListener("input", clearError);
 // The home page's Inspect button opens this page with the public key in the URL fragment.
 // Read it, remove it from the address bar, and inspect it.
 if (location.hash.startsWith("#key=")) {
-    keyInput.value = decodeURIComponent(location.hash.slice(5));
+    let linkedKey = null;
+    try {
+        linkedKey = decodeURIComponent(location.hash.slice(5));
+    } catch {
+        showError("This link doesn't contain a valid key.");
+    }
     history.replaceState(null, "", location.pathname);
-    inspectText();
+    if (linkedKey !== null) {
+        keyInput.value = linkedKey;
+        inspectText();
+    }
 }

@@ -181,6 +181,33 @@ test.describe('PGP Key Generation', () => {
         expect(copied).toMatch(/^[0-9A-F]{40}$/);
     });
 
+    test('explains that a valid key does not prove who owns it', async ({ page }) => {
+        await page.goto('/inspect-key.html');
+        const key = await page.evaluate(async () =>
+            (await openpgp.generateKey({ userIDs: [{ email: 'test@example.com' }] })).publicKey);
+        await page.fill('#key-input', key);
+        await page.click('#inspect-key-button');
+        await expect(page.locator('.key-status-note')).toContainText("doesn't prove who owns it");
+    });
+
+    test('reveals hidden direction characters in user IDs', async ({ page }) => {
+        await page.goto('/inspect-key.html');
+        const key = await page.evaluate(async () =>
+            (await openpgp.generateKey({ userIDs: [{ name: 'Bank ‮moc.knab', email: 'attacker@evil.example' }] })).publicKey);
+        await page.fill('#key-input', key);
+        await page.click('#inspect-key-button');
+        await expect(page.locator('.key-card h2')).toHaveText('Bank [U+202E]moc.knab <attacker@evil.example>');
+        await expect(page.locator('.key-card .faq-warning')).toContainText('Hidden characters in the user ID');
+    });
+
+    test('shows an error for a malformed key link', async ({ page }) => {
+        const errors = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        await page.goto('/inspect-key.html#key=%E0%A4%A');
+        await expect(page.locator('#error-message')).toHaveText("This link doesn't contain a valid key.");
+        expect(errors).toEqual([]);
+    });
+
     test('shows error when inspecting something that is not a key', async ({ page }) => {
         await page.goto('/inspect-key.html');
         await page.fill('#key-input', 'hello world');
