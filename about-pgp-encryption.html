@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#272727">
     <meta name="apple-mobile-web-app-status-bar-style" content="#272727">
     <meta name="description"
-        content="Learn about PGP encryption and how PGPkeygenerator.com generates keys securely in the browser. Also supports WebMCP for AI agents.">
+        content="Learn what PGP encryption is, how PGP key pairs work, and how to send and verify encrypted messages.">
 
     <meta property="og:title" content="PGPkeygenerator.com - Generate OpenPGP keys online securely">
     <meta property="og:description" content="Generate OpenPGP keys online securely.">
@@ -69,7 +69,7 @@
                     "name": "What should I do if I lose my private key or it gets stolen?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "If you lose your private key, you can no longer read anything encrypted for it. If someone else gets hold of it, revoke the key straight away so that others stop trusting it. To revoke a key you need its revocation certificate. This site creates one together with your keys, so keep it somewhere safe."
+                        "text": "If you lose your private key, you can no longer read anything encrypted for it. If someone else gets hold of it, revoke the key straight away so that others stop trusting it. To revoke a key you need its revocation certificate, so keep it somewhere safe."
                     }
                 },
                 {
@@ -86,22 +86,6 @@
                     "acceptedAnswer": {
                         "@type": "Answer",
                         "text": "Check its digital signature. The sender signs the message with their private key, and your software checks the signature with their public key. A valid signature proves the message came from them and was not changed on the way."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is it safe to generate keys on this website?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Your keys are created entirely inside your browser. Your private key is never sent to a server, and nobody else ever sees it."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can AI agents use this tool?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. The site supports WebMCP (document.modelContext), which lets AI agents running in Chrome 149 or later call a generate_pgp_keys tool on this page. The keys are still generated in your browser, even when an AI agent asks for them."
                     }
                 }
             ]
@@ -123,8 +107,6 @@
             <li><a href="#lost-key">What should I do if I lose my private key or it gets stolen?</a></li>
             <li><a href="#secure">Is PGP encryption 100% secure?</a></li>
             <li><a href="#verify">How do I check that a message is genuine?</a></li>
-            <li><a href="#safe">Is it safe to generate keys on this website?</a></li>
-            <li><a href="#ai-agents">Can AI agents use this tool?</a></li>
         </ul>
     </div>
 
@@ -166,8 +148,8 @@
             <h3>What should I do if I lose my private key or it gets stolen?</h3>
             <p>If you lose your private key, you can no longer read anything encrypted for it. If someone else gets
                 hold of it, revoke the key straight away so that others stop trusting it.</p>
-            <p><strong>Important:</strong> To revoke a key you need its revocation certificate. This site creates
-                one together with your keys, so keep it somewhere safe.</p>
+            <p><strong>Important:</strong> To revoke a key you need its
+                <a href="faq.html#revocation">revocation certificate</a>, so keep it somewhere safe.</p>
         </div>
 
         <div class="faq-card faq-item" id="secure">
@@ -181,21 +163,6 @@
             <p>Check its digital signature. The sender signs the message with their <strong>private key</strong>,
                 and your software checks the signature with their <strong>public key</strong>. A valid signature
                 proves the message came from them and was not changed on the way.</p>
-        </div>
-
-        <div class="faq-card faq-item" id="safe">
-            <h3>Is it safe to generate keys on this website?</h3>
-            <p>Yes. Your keys are created entirely inside your browser. Your private key is never sent to a server,
-                and nobody else ever sees it.</p>
-        </div>
-
-        <div class="faq-card faq-item" id="ai-agents">
-            <h3>Can AI agents use this tool?</h3>
-            <p>Yes. The site supports <strong>WebMCP</strong> (<code>document.modelContext</code>), which lets AI
-                agents running in Chrome 149 or later call a <code>generate_pgp_keys</code> tool on this page. The
-                keys are still generated in your browser, even when an AI agent asks for them.</p>
-            <p>See the <a href="faq.html#webmcp">WebMCP answer in the FAQ</a> for browser support and tool
-                parameters.</p>
         </div>
     </div>
 
