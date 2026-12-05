@@ -97,6 +97,27 @@ button:disabled {
     margin-bottom: 0;
 }
 
+/* FAQ / About page header: site link + page title in one card */
+.page-header {
+    margin-top: 10px;
+}
+
+.page-header-site {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.page-header-site a {
+    text-decoration: none;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    margin: 8px 0 0 0;
+    line-height: 1.2;
+}
+
 #main-content {
     display: flex;
     gap: 20px;
