@@ -190,6 +190,20 @@ code {
     padding-left: 22px;
 }
 
+/* Small dark pill marking a new page in the intro list */
+.new-badge {
+    display: inline-block;
+    margin-left: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-text);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    vertical-align: 1px;
+}
+
 #title-holder> :last-child {
     margin-bottom: 0;
 }
