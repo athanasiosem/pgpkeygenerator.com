@@ -97,9 +97,14 @@
             <p>Install the
                 <a href="https://chromewebstore.google.com/detail/webmcp-model-context-tool/gbpdfapgefenggkahomfgkhfehlcenpd" target="_blank"
                     rel="noopener noreferrer">Model Context Tool Inspector</a>
-                extension in Chrome 149 or later. Open the <a href="/">home page</a> and invoke the <code>generate_pgp_keys</code> tool
-                with <code>{ "name": "Alice Smith", "email": "alice@example.com" }</code>, or just
-                <code>{ "email": "alice@example.com" }</code> to generate a key without a name.</p>
+                extension in Chrome 149 or later. Open the <a href="/">home page</a> and invoke the
+                <code>generate_pgp_keys</code> tool with:</p>
+            <pre><code>{
+  "name": "Alice Smith",
+  "email": "alice@example.com"
+}</code></pre>
+            <p>To generate a key without a name, leave out <code>name</code>:</p>
+            <pre><code>{ "email": "alice@example.com" }</code></pre>
         </div>
     </div>
 

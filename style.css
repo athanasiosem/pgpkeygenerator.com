@@ -424,6 +424,23 @@ button:disabled {
     margin: var(--space-5) 0 var(--space-2) 0;
 }
 
+/* Code examples: one block per example, so code never wraps mid-line */
+.faq-card pre {
+    margin: 0 0 var(--space-3) 0;
+    padding: 10px var(--space-3);
+    background-color: var(--color-code);
+    border-radius: var(--radius-small);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+}
+
+.faq-card pre code {
+    padding: 0;
+    background: none;
+}
+
 .faq-card> :last-child {
     margin-bottom: 0;
 }
