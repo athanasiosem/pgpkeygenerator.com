@@ -92,6 +92,14 @@
                 },
                 {
                     "@type": "Question",
+                    "name": "How can I check a public key?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Use the Inspect a PGP public key page. Paste a public key, or open a key file, to see who it belongs to, its fingerprint, its algorithm, when it expires and whether it has been revoked. Like key generation, it runs entirely in your browser. Before you trust a key someone sent you, compare its fingerprint with them in person or over the phone. If it matches, the key is really theirs."
+                    }
+                },
+                {
+                    "@type": "Question",
                     "name": "What is WebMCP, and how can my AI agent use it?",
                     "acceptedAnswer": {
                         "@type": "Answer",
@@ -117,6 +125,7 @@
             <li><a href="#generate">How do I generate a key pair?</a></li>
             <li><a href="#compatibility">Can I use these keys with other software?</a></li>
             <li><a href="#revocation">Does this tool provide a revocation certificate?</a></li>
+            <li><a href="#inspect">How can I check a public key?</a></li>
             <li><a href="#webmcp">What is WebMCP, and how can my AI agent use it?</a></li>
         </ul>
     </div>
@@ -213,6 +222,18 @@
             <p>You use it to cancel your key if your private key is lost or stolen. Store it separately from your
                 private key, for example on an offline USB drive. Without it, you have no way to tell others that
                 the key should no longer be trusted.</p>
+        </div>
+
+        <div class="faq-card faq-item" id="inspect">
+            <h2>How can I check a public key?</h2>
+            <p>Use the <a href="inspect-key.html">Inspect a PGP public key</a> page. Paste a public key, or open a
+                key file, to see who it belongs to, its fingerprint, its algorithm, when it expires and whether it
+                has been revoked. Like key generation, it runs entirely in your browser.</p>
+            <div class="faq-alert faq-tip">
+                <strong>💡 Tip:</strong> Before you trust a key someone sent you, compare its
+                <strong>fingerprint</strong> with them in person or over the phone. If it matches, the key is
+                really theirs.
+            </div>
         </div>
 
         <div class="faq-card faq-item" id="webmcp">

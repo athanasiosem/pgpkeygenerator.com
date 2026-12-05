@@ -133,6 +133,22 @@ test.describe('PGP Key Generation', () => {
         await expect(card).toContainText('ECDH (Curve25519)');
     });
 
+    test('opens the generated public key in the inspector in a new tab', async ({ page, context }) => {
+        await expect(page.locator('#inspect-public-key-button')).toBeDisabled();
+        await page.fill('#options-email', 'test@example.com');
+        await page.click('#generate-keys-button');
+        await expect(page.locator('#public-key-textarea')).not.toHaveValue('', { timeout: 30000 });
+
+        const [inspector] = await Promise.all([
+            context.waitForEvent('page'),
+            page.click('#inspect-public-key-button'),
+        ]);
+        await expect(inspector.locator('.key-card h2')).toHaveText('<test@example.com>');
+        await expect(inspector.locator('.key-status')).toHaveText('✅ Valid');
+        expect(inspector.url()).not.toContain('#key=');
+        await expect(page.locator('#private-key-textarea')).not.toHaveValue('');
+    });
+
     test('copies the fingerprint without spaces', async ({ page, context }) => {
         await context.grantPermissions(['clipboard-read', 'clipboard-write']);
         await page.fill('#options-email', 'test@example.com');

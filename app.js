@@ -17,6 +17,7 @@ const copyRevocationCertificateButton = document.querySelector("#copy-revocation
 
 const downloadPrivateKeyButton = document.querySelector("#download-private-key-button");
 const downloadPublicKeyButton = document.querySelector("#download-public-key-button");
+const inspectPublicKeyButton = document.querySelector("#inspect-public-key-button");
 const downloadRevocationCertificateButton = document.querySelector("#download-revocation-certificate-button");
 const errorMessage = document.querySelector("#error-message");
 const privateKeyHint = document.querySelector("#private-key-hint");
@@ -138,6 +139,7 @@ worker.onmessage = async function handleMessageFromMain(msg) {
 
     copyPrivateKeyButton.classList.add("copy-button");
     copyPublicKeyButton.classList.add("copy-button");
+    inspectPublicKeyButton.classList.add("copy-button");
     copyRevocationCertificateButton.classList.add("copy-button");
 
     downloadPrivateKeyButton.classList.add("download-button");
@@ -146,6 +148,7 @@ worker.onmessage = async function handleMessageFromMain(msg) {
 
     copyPrivateKeyButton.disabled = false;
     copyPublicKeyButton.disabled = false;
+    inspectPublicKeyButton.disabled = false;
     copyRevocationCertificateButton.disabled = false;
 
     downloadPrivateKeyButton.disabled = false;
@@ -200,6 +203,7 @@ const generateKeys = () => {
 
     copyPrivateKeyButton.classList.remove("copy-button");
     copyPublicKeyButton.classList.remove("copy-button");
+    inspectPublicKeyButton.classList.remove("copy-button");
     copyRevocationCertificateButton.classList.remove("copy-button");
 
     downloadPrivateKeyButton.classList.remove("download-button");
@@ -212,6 +216,7 @@ const generateKeys = () => {
 
     copyPrivateKeyButton.disabled = true;
     copyPublicKeyButton.disabled = true;
+    inspectPublicKeyButton.disabled = true;
     copyRevocationCertificateButton.disabled = true;
     downloadPrivateKeyButton.disabled = true;
     downloadPublicKeyButton.disabled = true;
@@ -228,6 +233,11 @@ optionsType.addEventListener("change", function () { keyAlgorithmChanged(this); 
 
 copyPrivateKeyButton.addEventListener("click", function () { copyToClipboard(this); });
 copyPublicKeyButton.addEventListener("click", function () { copyToClipboard(this); });
+// Opens the inspector in a new tab, so the generated keys stay on this page. The public key
+// travels in the URL fragment, which is never sent to any server.
+inspectPublicKeyButton.addEventListener("click", function () {
+    window.open("inspect-key.html#key=" + encodeURIComponent(publicKeyTextarea.value), "_blank", "noopener");
+});
 copyRevocationCertificateButton.addEventListener("click", function () { copyToClipboard(this); });
 
 downloadPrivateKeyButton.addEventListener("click", function () { downloadFile(this); });

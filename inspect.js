@@ -49,8 +49,12 @@ const el = (tag, className, text) => {
     return node;
 };
 
+// Dates are in the visitor's time zone, so the zone is shown (for example "EET" or "GMT+2").
 const formatDate = (date) =>
-    date.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
+    date.toLocaleString("en-GB", {
+        day: "numeric", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit", timeZoneName: "short"
+    });
 
 const formatExpiry = (expiry) => {
     if (expiry === Infinity) return "Never";
@@ -268,3 +272,11 @@ keyFile.addEventListener("change", () => {
     keyFile.value = "";
 });
 keyInput.addEventListener("input", clearError);
+
+// The home page's Inspect button opens this page with the public key in the URL fragment.
+// Read it, remove it from the address bar, and inspect it.
+if (location.hash.startsWith("#key=")) {
+    keyInput.value = decodeURIComponent(location.hash.slice(5));
+    history.replaceState(null, "", location.pathname);
+    inspectText();
+}
