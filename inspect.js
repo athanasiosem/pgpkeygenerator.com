@@ -107,6 +107,26 @@ const addDetail = (list, label, value, className) => {
     list.append(el("dt", null, label), el("dd", className, value));
 };
 
+// The fingerprint, shown in groups of four, with a button that copies it without spaces
+// (the form key servers and gpg accept).
+const fingerprintWithCopy = (hex) => {
+    const dd = el("dd", "key-fingerprint");
+    const button = el("button", "small-button", "Copy");
+    button.type = "button";
+    button.setAttribute("aria-label", "Copy fingerprint");
+    button.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(hex.toUpperCase());
+            button.textContent = "Copied!";
+            setTimeout(() => { button.textContent = "Copy"; }, 2000);
+        } catch {
+            showError("Failed to copy the fingerprint. Please copy it manually.");
+        }
+    });
+    dd.append(el("span", "key-mono", formatFingerprint(hex)), button);
+    return dd;
+};
+
 const renderKey = async (key, index, total) => {
     const card = el("div", "faq-card faq-item key-card");
     const wasPrivate = key.isPrivate();
@@ -130,7 +150,7 @@ const renderKey = async (key, index, total) => {
     }
 
     const details = el("dl", "key-details");
-    addDetail(details, "Fingerprint", formatFingerprint(key.getFingerprint()), "key-mono");
+    details.append(el("dt", null, "Fingerprint"), fingerprintWithCopy(key.getFingerprint()));
     addDetail(details, "Key ID", key.getKeyID().toHex().toUpperCase(), "key-mono");
     addDetail(details, "Algorithm", formatAlgorithm(key.getAlgorithmInfo()));
     addDetail(details, "Created", formatDate(key.getCreationTime()));

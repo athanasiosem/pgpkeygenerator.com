@@ -24,7 +24,7 @@ Run tests with:
 npm test
 ```
 
-Playwright browser tests — 12 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, the clipboard hint, and the key inspector (valid key and non-key input). All run against a local static server (`npx serve`). No build steps or lint commands.
+Playwright browser tests — 13 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, the clipboard hint, and the key inspector (valid key, non-key input, fingerprint copy). All run against a local static server (`npx serve`). No build steps or lint commands.
 
 ## Architecture
 

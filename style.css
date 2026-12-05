@@ -579,6 +579,23 @@ button:disabled {
     font-family: var(--font-mono);
 }
 
+/* Fingerprint and its Copy button side by side; the button drops below on narrow screens */
+.key-details dd.key-fingerprint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+}
+
+.small-button {
+    padding: 0 10px;
+    font-size: var(--text-xs);
+}
+
+.small-button:hover {
+    text-decoration: underline;
+}
+
 .key-subkey {
     padding: var(--space-3);
     background-color: var(--color-inset);
