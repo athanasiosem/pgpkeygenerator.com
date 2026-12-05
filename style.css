@@ -137,15 +137,25 @@ code {
     margin-left: var(--space-1);
 }
 
+/* Two columns of equal height: the keys card stretches to end exactly where
+   the form card ends, and its three key boxes share the available height. */
 #main-content {
     display: flex;
     gap: var(--space-4);
-    align-items: flex-start;
+    align-items: stretch;
 }
 
 #title-and-parameters-holder,
 #keys-holder-parent {
     flex: 1;
+}
+
+#title-and-parameters-holder>#parameters-holder {
+    margin-bottom: 0;
+}
+
+#keys-holder-parent {
+    display: flex;
 }
 
 /* Intro card */
@@ -210,12 +220,29 @@ code {
 }
 
 /* Keys card */
+/* Each key is heading, hint, box, buttons. The wrappers are flattened into one
+   grid so the three boxes always get exactly the same height. */
 #keys-holder {
     width: 100%;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows:
+        auto auto minmax(6.5em, 1fr) auto
+        auto auto minmax(6.5em, 1fr) auto
+        auto auto minmax(6.5em, 1fr) auto;
 }
 
-#keys-holder>div+div {
+#keys-holder>div {
+    display: contents;
+}
+
+#keys-holder>div+div h2 {
     margin-top: var(--space-5);
+}
+
+/* Key boxes are rows="3" in the HTML and stretch to fill their grid row. */
+#keys-holder textarea {
+    height: auto;
 }
 
 #keys-holder h2 {
@@ -445,6 +472,13 @@ button:disabled {
     #main-content {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    #keys-holder {
+        grid-template-rows:
+            auto auto 9em auto
+            auto auto 9em auto
+            auto auto 9em auto;
     }
 
     #title-holder,
