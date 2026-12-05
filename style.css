@@ -479,6 +479,20 @@ button:disabled {
     line-height: var(--leading-snug);
 }
 
+#copyright-holder p {
+    margin: 0;
+}
+
+/* Links to every page; the current page is shown in bold without underline. */
+.footer-nav {
+    margin-bottom: var(--space-1);
+}
+
+.footer-nav a[aria-current="page"] {
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+}
+
 /* ==========================================================================
    Mobile
    ========================================================================== */
