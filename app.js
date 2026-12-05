@@ -76,7 +76,7 @@ worker.onerror = (error) => {
     console.error("Worker error:", error);
     showError("An error occurred with the background worker. Please reload the page.");
     buttonGenerateKeys.disabled = false;
-    buttonGenerateKeys.innerText = "Generate Keys";
+    buttonGenerateKeys.innerText = "Generate keys";
     settleMcpCall(new Error("An error occurred with the background worker."));
 };
 
@@ -106,7 +106,7 @@ worker.onmessage = async function handleMessageFromMain(msg) {
             showError("Error generating keys: " + msg.data.error);
         }
         buttonGenerateKeys.disabled = false;
-        buttonGenerateKeys.innerText = "Generate Keys";
+        buttonGenerateKeys.innerText = "Generate keys";
         return;
     }
 
@@ -123,7 +123,7 @@ worker.onmessage = async function handleMessageFromMain(msg) {
     downloadRevocationCertificateButton.classList.add("download-button");
 
     buttonGenerateKeys.disabled = false;
-    buttonGenerateKeys.innerText = "Generate Keys";
+    buttonGenerateKeys.innerText = "Generate keys";
 
     copyPrivateKeyButton.disabled = false;
     copyPublicKeyButton.disabled = false;
