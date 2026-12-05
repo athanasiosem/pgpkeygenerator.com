@@ -136,7 +136,7 @@ button:disabled {
     padding: 20px 24px;
     border: 1px solid #e2e2e2;
     border-radius: 12px;
-    background-color: #ffffff;
+    background-color: #ececec;
     width: 100%;
     box-sizing: border-box;
 }
@@ -165,7 +165,7 @@ button:disabled {
 }
 
 #title-holder {
-    background-color: #ffffff;
+    background-color: #ececec;
     padding: 20px 24px;
     text-align: left;
     border-radius: 12px;
@@ -175,7 +175,7 @@ button:disabled {
 
 #parameters-holder,
 #faq-holder {
-    background-color: #ffffff;
+    background-color: #ececec;
     padding: 20px 24px;
     margin: 16px 0px;
     text-align: left;
@@ -244,7 +244,7 @@ button:disabled {
 }
 
 .faq-card {
-    background-color: #ffffff;
+    background-color: #ececec;
     padding: 20px 24px;
     margin: 16px 0px;
     border-radius: 12px;
@@ -285,13 +285,13 @@ button:disabled {
 
 #faq-holder.faq-cards code {
     font-size: 0.9em;
-    background-color: #f2f2f2;
+    background-color: #dcdcdc;
     padding: 1px 5px;
     border-radius: 4px;
 }
 
 #faq-holder.faq-cards .faq-alert {
-    background-color: #f6f6f6;
+    background-color: #f7f7f7;
     color: inherit;
     border-left-width: 3px;
     border-radius: 6px;
