@@ -61,7 +61,7 @@ Errors (worker failure, generation error, invalid email, clipboard failure) are 
 
 ### Content Security Policy
 
-The CSP (`index.html` meta tag) is fully locked down: `script-src 'self'` and `style-src 'self'` — no `unsafe-inline` anywhere, no external origins. `index.html` has zero inline styles and zero inline scripts. All JS is in `app.js`, all styles in `style.css`. Adding any external resource requires updating both the CSP and the `_headers` file if needed.
+The CSP is sent as a `Content-Security-Policy` header from `_headers`, so it covers every page and `worker.js` (there is no meta tag). It is fully locked down: `default-src`, `script-src`, `style-src`, `connect-src` and `worker-src` are `'self'`, plus `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` and `frame-ancestors 'none'` — no `unsafe-inline` anywhere, no external origins. No page has inline styles, inline scripts or event-handler attributes (the `application/ld+json` blocks are data, not scripts). All JS is in `app.js`, all styles in `style.css`. Adding any external resource requires updating the CSP in `_headers`. The local static server ignores `_headers`, so the CSP only applies on Netlify.
 
 ### Deployment Exclusions
 
@@ -71,4 +71,4 @@ Note: `.netlifyignore` only suppresses build triggers — it does NOT block file
 
 ### Security Headers
 
-`_headers` (Netlify) applies to all routes: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `Permissions-Policy` disabling geolocation, camera, and microphone. It also sends an `Origin-Trial` header carrying the Chrome WebMCP origin-trial token (registered for `https://pgpkeygenerator.com` incl. subdomains, first-party only). The token expires 2027-03-30 — renew it in the Chrome Origin Trials console and replace the header value before then.
+`_headers` (Netlify) applies to all routes: the CSP above, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` disabling geolocation, camera, and microphone, `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` (every subdomain must serve HTTPS), and `Cross-Origin-Opener-Policy` / `Cross-Origin-Resource-Policy: same-origin`. It also sends an `Origin-Trial` header carrying the Chrome WebMCP origin-trial token (registered for `https://pgpkeygenerator.com` incl. subdomains, first-party only). The token expires 2027-03-30 — renew it in the Chrome Origin Trials console and replace the header value before then.

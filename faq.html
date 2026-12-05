@@ -95,7 +95,7 @@
                     "name": "What is WebMCP, and how can my AI agent use it?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WebMCP (document.modelContext) is a new browser standard that lets web pages offer tools to AI agents running in the browser. This site offers a generate_pgp_keys tool. Your AI agent can call it to create a key pair, and the keys are still generated in your browser, with nothing sent to a server. WebMCP is available in Chrome 149 and later: this site takes part in Chrome's WebMCP origin trial, so no flags or settings are needed. Other browsers do not support WebMCP on this site yet. To test it, install the Model Context Tool Inspector extension, then invoke the generate_pgp_keys tool with an email (and optionally a name)."
+                        "text": "WebMCP (document.modelContext) is a new browser standard that lets web pages offer tools to AI agents running in the browser. This site offers a generate_pgp_keys tool. Your AI agent can call it to create a key pair, and the keys are still generated in your browser. The tool gives the generated keys, including your private key, to the AI agent that called it. Most AI agents send tool results to their AI service, so that service can see your private key. Only use it with an agent you trust, or generate your keys yourself on the home page. WebMCP is available in Chrome 149 and later: this site takes part in Chrome's WebMCP origin trial, so no flags or settings are needed. Other browsers do not support WebMCP on this site yet. To test it, install the Model Context Tool Inspector extension, then invoke the generate_pgp_keys tool with an email (and optionally a name)."
                     }
                 }
             ]
@@ -220,13 +220,19 @@
             <p><strong>WebMCP</strong> (<code>document.modelContext</code>) is a new browser standard that lets web
                 pages offer tools to AI agents running in the browser.</p>
             <p>This site offers a <code>generate_pgp_keys</code> tool. Your AI agent can call it to create a key
-                pair, and the keys are still generated in your browser, with nothing sent to a server.</p>
+                pair, and the keys are still generated in your browser.</p>
             <div class="faq-figure" role="img" aria-label="Your AI agent in Chrome calls the generate_pgp_keys tool, and the keys are generated in this page.">
                 <div class="faq-figure-step"><span class="faq-figure-icon"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M10 16.5h4"/></svg></span><span>Your AI agent in Chrome</span></div>
                 <span class="faq-figure-arrow"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
                 <div class="faq-figure-step"><span class="faq-figure-icon"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4"/><path d="M15.5 7.5l2.5 2.5"/><path d="M13.5 9.5l2 2"/></svg></span><span>Calls generate_pgp_keys</span></div>
                 <span class="faq-figure-arrow"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
                 <div class="faq-figure-step"><span class="faq-figure-icon"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><rect x="9.5" y="13" width="5" height="4" rx="1"/><path d="M10.5 13v-1.5a1.5 1.5 0 0 1 3 0V13"/></svg></span><span>Keys are generated in this page</span></div>
+            </div>
+            <div class="faq-alert faq-warning">
+                <strong>⚠️ Important:</strong> The tool gives the generated keys, including your
+                <strong>private key</strong>, to the AI agent that called it. Most AI agents send tool results to
+                their AI service, so that service can see your private key. Only use it with an agent you trust. To
+                keep your private key on your device, generate your keys yourself on the <a href="/">home page</a>.
             </div>
             <h3>Browser support</h3>
             <p>WebMCP is available in <strong>Chrome 149 and later</strong>. This site takes part in Chrome's

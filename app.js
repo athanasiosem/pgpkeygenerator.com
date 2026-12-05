@@ -231,7 +231,7 @@ if (modelContext && typeof modelContext.registerTool === 'function') {
     const registration = modelContext.registerTool({
         name: 'generate_pgp_keys',
         title: 'Generate PGP keys',
-        description: 'Generate a PGP key pair (private key, public key, and revocation certificate) using OpenPGP.js. All computation happens client-side in the browser.',
+        description: 'Generate a PGP key pair (private key, public key, and revocation certificate) using OpenPGP.js. All computation happens client-side in the browser. The result includes the private key: treat it as a secret and do not store or share it.',
         inputSchema: {
             type: 'object',
             properties: {
