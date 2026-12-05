@@ -65,6 +65,12 @@ body {
     color: var(--color-text);
 }
 
+/* FAQ and About are single-column text pages: a narrower page keeps lines
+   at a comfortable reading length (about 70 characters). */
+body.reading-page {
+    max-width: 600px;
+}
+
 h1,
 h2,
 h3,
