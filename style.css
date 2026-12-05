@@ -69,30 +69,21 @@ button:disabled {
     font-size: 24px;
 }
 
-/* Notice banners (security + WebMCP): quiet and neutral */
-.security-banner,
-#webmcp-banner {
+/* Security notice: quiet, sits between the page background and the cards */
+.security-banner {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    background-color: #bebebe;
+    background-color: #dcdcdc;
     border: none;
     border-radius: 10px;
     padding: 12px 16px;
+    margin-bottom: 16px;
     font-size: 0.95em;
     line-height: 1.6;
 }
 
-.security-banner {
-    margin-bottom: 16px;
-}
-
-#webmcp-banner {
-    margin: 16px 0;
-}
-
-.security-banner-icon,
-.webmcp-banner-icon {
+.security-banner-icon {
     font-size: 20px;
     line-height: 1.4;
     flex-shrink: 0;
@@ -104,17 +95,6 @@ button:disabled {
 
 #title-holder p:last-child {
     margin-bottom: 0;
-}
-
-#webmcp-banner p {
-    margin: 4px 0 0;
-}
-
-#webmcp-banner code {
-    font-size: 0.9em;
-    background-color: #ffffff;
-    padding: 1px 5px;
-    border-radius: 4px;
 }
 
 #main-content {
