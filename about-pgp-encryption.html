@@ -115,25 +115,36 @@
     <div id="title-holder" class="page-header">
         <p class="page-header-site"><a href="/">🔑 PGPkeygenerator.com</a></p>
         <h1>About PGP Encryption</h1>
+        <ul>
+            <li><a href="#what-is-pgp">What is PGP encryption, and why should I use it?</a></li>
+            <li><a href="#how-it-works">How does PGP encryption work?</a></li>
+            <li><a href="#key-pair">What is a PGP key pair?</a></li>
+            <li><a href="#send">How can I send encrypted messages using PGP encryption?</a></li>
+            <li><a href="#lost-key">What should I do if I lose my private key or it gets compromised?</a></li>
+            <li><a href="#secure">Is PGP encryption 100% secure?</a></li>
+            <li><a href="#verify">How can I verify the authenticity of a received PGP-encrypted message?</a></li>
+            <li><a href="#safe">Is it safe to generate keys on this website?</a></li>
+            <li><a href="#ai-agents">Can AI agents use this tool?</a></li>
+        </ul>
     </div>
 
     <div id="faq-holder" class="faq-cards">
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="what-is-pgp">
             <h3>What is PGP encryption, and why should I use it?</h3>
             <p>PGP (Pretty Good Privacy) encryption is a method for securing your digital communications and data. It uses a
                 pair of keys (public and private) to encrypt and decrypt messages, ensuring privacy and authenticity. You
                 should use PGP encryption to protect sensitive information, emails, and files from unauthorized access.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="how-it-works">
             <h3>How does PGP encryption work?</h3>
             <p>PGP encryption works by using a recipient's public key to encrypt a message or file. The recipient then uses
                 their private key to decrypt the content. This process ensures that only the intended recipient can read the
                 message or access the file.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="key-pair">
             <h3>What is a PGP key pair?</h3>
             <p>A PGP key pair consists of two mathematically related keys:</p>
             <ul>
@@ -145,14 +156,14 @@
             and read the mail (Private Key).</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="send">
             <h3>How can I send encrypted messages using PGP encryption?</h3>
             <p>To send an encrypted message, you'll need the recipient's public key. Use your email client or encryption
                 tool to select the recipient's key and encrypt your message. The recipient can then use their private key to
                 decrypt and read your message.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="lost-key">
             <h3>What should I do if I lose my private key or it gets compromised?</h3>
             <p>Losing your private key means you permanently lose access to any data encrypted with it. If your key is
                 compromised (stolen), you must revoke it immediately to tell the world it is no longer safe.</p>
@@ -160,27 +171,27 @@
                     certificate for you automatically.</strong> Be sure to save it safely alongside your private key.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="secure">
             <h3>Is PGP encryption 100% secure?</h3>
             <p>While PGP encryption is highly secure, no method is entirely immune to risks. It's essential to follow best
                 practices, keep your private key safe, and verify the identity of the people you communicate with.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="verify">
             <h3>How can I verify the authenticity of a received PGP-encrypted message?</h3>
             <p>You can verify a message by checking its digital signature. The sender "signs" the message using their
                 <strong>private key</strong>. Your software then uses their <strong>public key</strong> to verify that
                 signature. This proves the message actually came from them and hasn't been tampered with during transit.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="safe">
             <h3>Is it safe to generate keys on this website?</h3>
             <p>Yes. This website uses <strong>client-side generation</strong>. This means the mathematical calculations to
                 create your keys happen entirely inside your web browser. Your private key is never sent to our servers, and
                 we never see it. </p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="ai-agents">
             <h3>Can AI agents use this tool?</h3>
             <p>Yes. PGPkeygenerator.com supports the <strong>WebMCP API</strong> (<code>document.modelContext</code>),
                 which lets AI agents and MCP-compatible clients call a <code>generate_pgp_keys</code> tool exposed by this

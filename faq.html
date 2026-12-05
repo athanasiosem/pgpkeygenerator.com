@@ -36,10 +36,10 @@
             "mainEntity": [
                 {
                     "@type": "Question",
-                    "name": "How does PGPKeygenerator.com work?",
+                    "name": "How does PGPkeygenerator.com work?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "PGPKeygenerator.com is an open-source, client-side tool designed for privacy. It uses OpenPGP.js, a battle-tested open-source JavaScript library, to handle all cryptographic functions. All key generation happens directly in your browser — your private key, passphrase, and personal details never leave your device and are never sent to any server. The source code is publicly auditable on GitHub, and the site uses a strict no-logs policy: no IP tracking, no key storage, no activity monitoring."
+                        "text": "PGPkeygenerator.com is an open-source, client-side tool designed for privacy. It uses OpenPGP.js, a battle-tested open-source JavaScript library, to handle all cryptographic functions. All key generation happens directly in your browser — your private key, passphrase, and personal details never leave your device and are never sent to any server. The source code is publicly auditable on GitHub, and the site uses a strict no-logs policy: no IP tracking, no key storage, no activity monitoring."
                     }
                 },
                 {
@@ -87,7 +87,7 @@
                     "name": "Does this tool provide a Revocation Certificate?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. Unlike many other online tools, PGPKeygenerator.com automatically generates a revocation certificate for you alongside your keys. A revocation certificate is a special file used to invalidate your key if your Private Key is ever lost or stolen. Store this file in a separate, secure location (like an offline USB drive). Without it, you cannot warn the PGP network that a compromised key should no longer be trusted."
+                        "text": "Yes. Unlike many other online tools, PGPkeygenerator.com automatically generates a revocation certificate for you alongside your keys. A revocation certificate is a special file used to invalidate your key if your Private Key is ever lost or stolen. Store this file in a separate, secure location (like an offline USB drive). Without it, you cannot warn the PGP network that a compromised key should no longer be trusted."
                     }
                 },
                 {
@@ -109,13 +109,23 @@
     <div id="title-holder" class="page-header">
         <p class="page-header-site"><a href="/">🔑 PGPkeygenerator.com</a></p>
         <h1>Frequently Asked Questions (FAQ)</h1>
+        <ul>
+            <li><a href="#how-it-works">How does PGPkeygenerator.com work?</a></li>
+            <li><a href="#free">Is this service free?</a></li>
+            <li><a href="#safe">Is it safe to generate PGP keys in a browser?</a></li>
+            <li><a href="#lost-key">What happens if I lose my Private Key or Passphrase?</a></li>
+            <li><a href="#generate">How do I generate a key pair?</a></li>
+            <li><a href="#compatibility">Can I use these keys with other software?</a></li>
+            <li><a href="#revocation">Does this tool provide a Revocation Certificate?</a></li>
+            <li><a href="#webmcp">What is WebMCP support and how can my AI agent use it?</a></li>
+        </ul>
     </div>
 
     <div id="faq-holder" class="faq-cards">
 
-        <div class="faq-card faq-item">
-            <h3>How does PGPKeygenerator.com work?</h3>
-            <p>PGPKeygenerator.com is an open-source, client-side tool designed for privacy. We utilize
+        <div class="faq-card faq-item" id="how-it-works">
+            <h3>How does PGPkeygenerator.com work?</h3>
+            <p>PGPkeygenerator.com is an open-source, client-side tool designed for privacy. We utilize
                 <strong>OpenPGP.js</strong>, a battle-tested open-source JavaScript library, to handle all cryptographic
                 functions.
             </p>
@@ -143,7 +153,7 @@
             </div>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="free">
             <h3>Is this service free?</h3>
             <p>Yes. We believe encryption should be accessible to everyone. The tool is free to use for personal and
                 commercial purposes. If the tool helped you, <a
@@ -152,7 +162,7 @@
                 the project alive.</p>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="safe">
             <h3>Is it safe to generate PGP keys in a browser?</h3>
             <p>While we take every precaution to ensure safety (HTTPS, client-side execution), browser-based
                 cryptography has inherent risks compared to command-line tools.</p>
@@ -164,7 +174,7 @@
             </ul>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="lost-key">
             <h3>What happens if I lose my Private Key or Passphrase?</h3>
             <p>PGP is designed to be impossible to break by force. This means:</p>
             <ul>
@@ -178,9 +188,9 @@
             </div>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="generate">
             <h3>How do I generate a key pair?</h3>
-            <p>PGPKeygenerator.com simplifies the process:</p>
+            <p>PGPkeygenerator.com simplifies the process:</p>
             <ol>
                 <li><strong>Algorithm:</strong> Choose RSA (legacy compatibility) or ECC (modern, faster, and more
                     secure).</li>
@@ -192,7 +202,7 @@
             </ol>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="compatibility">
             <h3>Can I use these keys with other software?</h3>
             <p>Yes. The keys generated here adhere to the OpenPGP standard (RFC 4880/9580). They are fully compatible
                 with:</p>
@@ -202,9 +212,9 @@
             </ul>
         </div>
 
-        <div class="faq-card faq-item">
+        <div class="faq-card faq-item" id="revocation">
             <h3>Does this tool provide a Revocation Certificate?</h3>
-            <p><strong>Yes.</strong> Unlike many other online tools, PGPKeygenerator.com automatically generates a
+            <p><strong>Yes.</strong> Unlike many other online tools, PGPkeygenerator.com automatically generates a
                 revocation certificate for you alongside your keys.</p>
             <p>A revocation certificate is a special file used to invalidate your key if your Private Key is ever lost
                 or stolen. You should store this file in a separate, secure location (like an offline USB drive).
