@@ -63,6 +63,10 @@ Errors (worker failure, generation error, invalid email, clipboard failure) are 
 
 The CSP is sent as a `Content-Security-Policy` header from `_headers`, so it covers every page and `worker.js` (there is no meta tag). It is fully locked down: `default-src`, `script-src`, `style-src`, `connect-src` and `worker-src` are `'self'`, plus `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` and `frame-ancestors 'none'` — no `unsafe-inline` anywhere, no external origins. No page has inline styles, inline scripts or event-handler attributes (the `application/ld+json` blocks are data, not scripts). All JS is in `app.js`, all styles in `style.css`. Adding any external resource requires updating the CSP in `_headers`. The local static server ignores `_headers`, so the CSP only applies on Netlify.
 
+### security.txt
+
+`.well-known/security.txt` (RFC 9116) points security researchers to `a@emman.dev` and `SECURITY.md`. Its `Expires` field is 2027-12-05 — move it forward (at most a year) before then, or the file is treated as stale.
+
 ### Deployment Exclusions
 
 `CLAUDE.md` is blocked from public access via a `netlify.toml` redirect rule (`force = true`, status 404). It exists in the repo for Claude Code only but is not publicly served.

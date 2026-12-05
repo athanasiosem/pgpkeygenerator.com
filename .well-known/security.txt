@@ -1,0 +1,5 @@
+Contact: mailto:a@emman.dev
+Expires: 2027-12-05T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://pgpkeygenerator.com/.well-known/security.txt
+Policy: https://github.com/athanasiosem/pgpkeygenerator.com/blob/main/SECURITY.md
