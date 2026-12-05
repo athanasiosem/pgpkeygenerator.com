@@ -153,6 +153,28 @@ button:disabled {
 
 #keys-holder h2 {
     font-size: 1.05em;
+    margin: 0 0 4px 0;
+}
+
+/* Generate form: title and optional/recommended notes */
+.form-title {
+    font-size: 1.15em;
+    margin: 0 0 16px 0;
+}
+
+.label-note {
+    font-weight: 400;
+    color: #666666;
+}
+
+#generate-key-button-holder {
+    margin-top: 18px;
+}
+
+.key-hint {
+    font-size: 0.85em;
+    color: #555555;
+    line-height: 1.5;
     margin: 0 0 10px 0;
 }
 

@@ -122,11 +122,23 @@
 
         <div id="parameters-holder">
 
+            <h2 class="form-title">Generate a key pair</h2>
+
             <div id="textinput-holder">
+                <div>
+                    <label for="options-name">Name <span class="label-note">(optional)</span></label>
+                    <input type="text" id="options-name">
+                </div>
+
+                <div>
+                    <label for="options-email">Email</label>
+                    <input type="email" id="options-email">
+                </div>
+
                 <div>
                     <label for="options-type">Key Algorithm</label>
                     <select name="options-type" id="options-type">
-                        <option value="ecc">ECC</option>
+                        <option value="ecc">ECC (recommended)</option>
                         <option value="rsa">RSA</option>
                     </select>
                 </div>
@@ -140,21 +152,6 @@
                 </div>
 
                 <div>
-                    <label for="options-name">Name</label>
-                    <input type="text" id="options-name">
-                </div>
-
-                <div>
-                    <label for="options-email">Email</label>
-                    <input type="email" id="options-email">
-                </div>
-
-                <div>
-                    <label for="options-passphrase">Passphrase</label>
-                    <input type="password" id="options-passphrase">
-                </div>
-
-                <div>
                     <label for="options-expiration">Expiration Time</label>
                     <select name="options-expiration" id="options-expiration">
                         <option value="0">Never Expires</option>
@@ -165,6 +162,10 @@
                     </select>
                 </div>
 
+                <div>
+                    <label for="options-passphrase">Passphrase</label>
+                    <input type="password" id="options-passphrase">
+                </div>
             </div>
 
             <div id="error-message" role="alert" hidden></div>
@@ -185,6 +186,7 @@
                         Private Key
                     </label>
                 </h2>
+                <p class="key-hint">Keep this secret. Never share it with anyone.</p>
                 <div class="button-holder">
                     <button id="copy-private-key-button" type="button" data-target="private-key-textarea"
                         disabled>Copy</button>
@@ -201,6 +203,7 @@
                         Public Key
                     </label>
                 </h2>
+                <p class="key-hint">Share this with people who want to send you encrypted messages.</p>
                 <div class="button-holder">
                     <button id="copy-public-key-button" type="button" data-target="public-key-textarea"
                         disabled>Copy</button>
@@ -217,6 +220,7 @@
                         Revocation Certificate
                     </label>
                 </h2>
+                <p class="key-hint">Store it safely offline. Use it to cancel your key if it is lost or stolen.</p>
                 <div class="button-holder">
                     <button id="copy-revocation-certificate-button" type="button"
                         data-target="revocation-certificate-textarea" disabled>Copy</button>
@@ -238,6 +242,5 @@
 
     <script src="app.js" defer></script>
 </body>
-
 
 </html>
