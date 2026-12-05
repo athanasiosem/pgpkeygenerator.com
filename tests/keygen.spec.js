@@ -115,6 +115,19 @@ test.describe('PGP Key Generation', () => {
         await expect(hint).toHaveText('Keep this secret. Never share it with anyone.');
     });
 
+    test('on phones, hides the keys card until keys are generated', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto('/');
+        const keysCard = page.locator('#keys-holder-parent');
+        await expect(keysCard).toBeHidden();
+
+        await page.fill('#options-email', 'test@example.com');
+        await page.click('#generate-keys-button');
+        await expect(keysCard).toBeVisible({ timeout: 30000 });
+        await expect(page.locator('#private-key-textarea')).not.toHaveValue('');
+        await expect(keysCard).toBeInViewport();
+    });
+
     test('inspects a generated public key', async ({ page }) => {
         await page.fill('#options-name', 'Test User');
         await page.fill('#options-email', 'test@example.com');

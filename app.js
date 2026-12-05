@@ -18,6 +18,7 @@ const copyRevocationCertificateButton = document.querySelector("#copy-revocation
 const downloadPrivateKeyButton = document.querySelector("#download-private-key-button");
 const downloadPublicKeyButton = document.querySelector("#download-public-key-button");
 const inspectPublicKeyButton = document.querySelector("#inspect-public-key-button");
+const keysHolderParent = document.querySelector("#keys-holder-parent");
 const downloadRevocationCertificateButton = document.querySelector("#download-revocation-certificate-button");
 const errorMessage = document.querySelector("#error-message");
 const privateKeyHint = document.querySelector("#private-key-hint");
@@ -160,6 +161,16 @@ worker.onmessage = async function handleMessageFromMain(msg) {
     revocationCertificateTextarea.disabled = false;
 
     resetGenerateButton();
+
+    // On phones the keys card is hidden until there are keys (see .keys-empty in style.css).
+    // Show it, and the first time scroll it into view, because it appears below the form.
+    if (keysHolderParent.classList.contains("keys-empty")) {
+        keysHolderParent.classList.remove("keys-empty");
+        if (window.matchMedia("(max-width: 768px)").matches) {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            keysHolderParent.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+    }
 
     // Resolve MCP tool call if one is pending
     settleMcpCall({

@@ -24,7 +24,7 @@ Run tests with:
 npm test
 ```
 
-Playwright browser tests — 14 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, the clipboard hint, and the key inspector (valid key, non-key input, fingerprint copy, opening from the home page). All run against a local static server (`npx serve`). No build steps or lint commands.
+Playwright browser tests — 15 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, the clipboard hint, the hidden keys card on phones, and the key inspector (valid key, non-key input, fingerprint copy, opening from the home page). All run against a local static server (`npx serve`). No build steps or lint commands.
 
 ## Architecture
 
@@ -34,7 +34,7 @@ The site is intentionally minimal with no framework or bundler:
 - **`app.js`** — All application JavaScript: DOM element references, key generation logic, clipboard/download helpers, event listeners, and WebMCP tool registration. Loaded with `defer`.
 - **`worker.js`** — Web Worker that loads the self-hosted `openpgp.min.js` and performs the actual key generation off the main thread. Communicates with `index.html` via `postMessage`.
 - **`openpgp.min.js`** — Vendored OpenPGP.js v6.3.3. To upgrade, download the new minified build from jsDelivr and replace this file.
-- **`style.css`** — Shared stylesheet used by all pages. Two-column flexbox layout via `#main-content` wrapper (`flex: 1` each side), stacks to single column on mobile via `@media (max-width: 768px)`.
+- **`style.css`** — Shared stylesheet used by all pages. Two-column flexbox layout via `#main-content` wrapper (`flex: 1` each side), stacks to single column on mobile via `@media (max-width: 768px)`. On mobile the keys card (`#keys-holder-parent.keys-empty`) is hidden until the first keys are generated; `app.js` then removes the class and scrolls the card into view.
 - **`faq.html`** — FAQ page, with a short WebMCP answer that links to `webmcp.html`.
 - **`inspect-key.html`** + **`inspect.js`** — Inspect a public key: paste or open a key (armored or binary) and see its user IDs, fingerprint, key ID, algorithm, dates, status (valid, expired, revoked), usage and subkeys. Loads `openpgp.min.js` directly on the page (no worker; parsing is fast). Builds results with `textContent` only, never `innerHTML`. Private keys are converted to public before display, with a warning. The home page's Inspect button (public key) opens it in a new tab as `inspect-key.html#key=<url-encoded public key>`; the fragment is never sent to a server, and `inspect.js` removes it from the address bar after reading it. Dates are shown in the visitor's time zone, with the zone name.
 - **`webmcp.html`** — WebMCP tool page for developers: how it works, browser support, tool parameters and how to test it. Keep its parameter list in step with the `inputSchema` in `app.js`.

@@ -625,6 +625,17 @@ button:disabled {
         align-items: stretch;
     }
 
+    /* Before any keys are generated, phones skip the three empty key boxes.
+       app.js removes .keys-empty once keys exist. */
+    #keys-holder-parent.keys-empty {
+        display: none;
+    }
+
+    /* Leave a gap above the keys card when it is scrolled into view */
+    #keys-holder-parent {
+        scroll-margin-top: var(--space-3);
+    }
+
     #keys-holder {
         grid-template-rows:
             auto auto 9em auto
