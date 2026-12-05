@@ -77,20 +77,31 @@ worker.onerror = (error) => {
     showError("An error occurred with the background worker. Please reload the page.");
     buttonGenerateKeys.disabled = false;
     buttonGenerateKeys.innerText = "Generate Keys";
+    settleMcpCall(new Error("An error occurred with the background worker."));
 };
 
 // Pending resolver for MCP tool calls that need to await key generation
 let _mcpPendingResolve = null;
 let _mcpPendingReject = null;
 
+// Settles the pending MCP tool call (if any): rejects when given an Error, resolves otherwise.
+const settleMcpCall = (errorOrResult) => {
+    const resolve = _mcpPendingResolve;
+    const reject = _mcpPendingReject;
+    _mcpPendingResolve = null;
+    _mcpPendingReject = null;
+    if (errorOrResult instanceof Error) {
+        if (reject) reject(errorOrResult);
+    } else if (resolve) {
+        resolve(errorOrResult);
+    }
+};
+
 worker.onmessage = async function handleMessageFromMain(msg) {
 
     if (msg.data.error) {
         if (_mcpPendingReject) {
-            const reject = _mcpPendingReject;
-            _mcpPendingResolve = null;
-            _mcpPendingReject = null;
-            reject(new Error(msg.data.error));
+            settleMcpCall(new Error(msg.data.error));
         } else {
             showError("Error generating keys: " + msg.data.error);
         }
@@ -127,16 +138,11 @@ worker.onmessage = async function handleMessageFromMain(msg) {
     revocationCertificateTextarea.disabled = false;
 
     // Resolve MCP tool call if one is pending
-    if (_mcpPendingResolve) {
-        const resolve = _mcpPendingResolve;
-        _mcpPendingResolve = null;
-        _mcpPendingReject = null;
-        resolve({
-            privateKey: msg.data.privateKey,
-            publicKey: msg.data.publicKey,
-            revocationCertificate: msg.data.revocationCertificate
-        });
-    }
+    settleMcpCall({
+        privateKey: msg.data.privateKey,
+        publicKey: msg.data.publicKey,
+        revocationCertificate: msg.data.revocationCertificate
+    });
 };
 
 const generateKeys = () => {
@@ -157,7 +163,7 @@ const generateKeys = () => {
 
     if (!optionsEmail.checkValidity()) {
         showError("Please enter a valid email address.");
-        return;
+        return false;
     }
 
     clearError();
@@ -181,11 +187,12 @@ const generateKeys = () => {
     downloadRevocationCertificateButton.disabled = true;
 
     worker.postMessage(optionsObject);
+    return true;
 
 };
 
 // ── Event listeners ────────────────────────────────────────────────────────
-buttonGenerateKeys.addEventListener("click", generateKeys);
+buttonGenerateKeys.addEventListener("click", () => { generateKeys(); });
 optionsType.addEventListener("change", function () { keyAlgorithmChanged(this); });
 
 copyPrivateKeyButton.addEventListener("click", function () { copyToClipboard(this); });
@@ -198,19 +205,28 @@ downloadRevocationCertificateButton.addEventListener("click", function () { down
 
 optionsEmail.addEventListener("input", clearError);
 
-// ── WebMCP (Chrome Canary navigator.modelContext) ──────────────────────────
+// ── WebMCP (document.modelContext) ─────────────────────────────────────────
 // Registers a generate_pgp_keys tool so in-browser AI agents can call it.
+// Spec: https://webmachinelearning.github.io/webmcp/ — the API lives on
+// document.modelContext; navigator.modelContext is the legacy location used by
+// early Chrome Canary builds and is kept as a fallback.
 // Gracefully does nothing on browsers that don't support the API yet.
-if (typeof navigator !== 'undefined' && navigator.modelContext) {
-    navigator.modelContext.registerTool({
+const modelContext =
+    (typeof document !== 'undefined' && document.modelContext) ||
+    (typeof navigator !== 'undefined' && navigator.modelContext) ||
+    null;
+
+if (modelContext && typeof modelContext.registerTool === 'function') {
+    const registration = modelContext.registerTool({
         name: 'generate_pgp_keys',
+        title: 'Generate PGP keys',
         description: 'Generate a PGP key pair (private key, public key, and revocation certificate) using OpenPGP.js. All computation happens client-side in the browser.',
         inputSchema: {
             type: 'object',
             properties: {
                 name: {
                     type: 'string',
-                    description: 'Full name for the PGP user ID (e.g. "Alice Smith")'
+                    description: 'Optional full name for the PGP user ID (e.g. "Alice Smith"). Omit to generate a key with only an email address.'
                 },
                 email: {
                     type: 'string',
@@ -235,9 +251,22 @@ if (typeof navigator !== 'undefined' && navigator.modelContext) {
                     description: 'Key expiration time in seconds from now. Use 0 for no expiration. Common values: 31536000 (1 year), 63072000 (2 years). Defaults to 0.'
                 }
             },
-            required: ['name', 'email']
+            required: ['email']
         },
-        execute: async (args) => {
+        annotations: {
+            readOnlyHint: false,
+            consequentialHint: false,
+            untrustedContentHint: false
+        },
+        execute: async (args, options) => {
+            const signal = options && options.signal;
+            if (signal && signal.aborted) {
+                throw new DOMException('Key generation was cancelled.', 'AbortError');
+            }
+            if (_mcpPendingResolve || buttonGenerateKeys.disabled) {
+                throw new Error('Key generation is already in progress. Try again when it finishes.');
+            }
+
             const {
                 name,
                 email,
@@ -245,11 +274,11 @@ if (typeof navigator !== 'undefined' && navigator.modelContext) {
                 keySize = 4096,
                 passphrase = '',
                 expirationTime = 0
-            } = args;
+            } = args || {};
 
             // Populate the form fields so the UI reflects the generation
-            optionsName.value = name;
-            optionsEmail.value = email;
+            optionsName.value = name || '';
+            optionsEmail.value = email || '';
             optionsType.value = type;
             keyAlgorithmChanged(optionsType);
             optionsKeySize.value = String(keySize);
@@ -260,7 +289,16 @@ if (typeof navigator !== 'undefined' && navigator.modelContext) {
             const result = await new Promise((resolve, reject) => {
                 _mcpPendingResolve = resolve;
                 _mcpPendingReject = reject;
-                generateKeys();
+                if (signal) {
+                    signal.addEventListener('abort', () => {
+                        if (_mcpPendingReject === reject) {
+                            settleMcpCall(new DOMException('Key generation was cancelled.', 'AbortError'));
+                        }
+                    }, { once: true });
+                }
+                if (!generateKeys()) {
+                    settleMcpCall(new Error('Invalid email address: ' + JSON.stringify(email)));
+                }
             });
 
             return {
@@ -280,4 +318,11 @@ if (typeof navigator !== 'undefined' && navigator.modelContext) {
             };
         }
     });
+
+    // registerTool() returns a Promise in the current spec (undefined in older builds)
+    if (registration && typeof registration.catch === 'function') {
+        registration.catch((error) => {
+            console.warn('WebMCP: failed to register generate_pgp_keys tool:', error);
+        });
+    }
 }

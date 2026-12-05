@@ -101,7 +101,7 @@
                     "name": "Can AI agents use this tool?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. PGPkeygenerator.com supports the WebMCP API (navigator.modelContext), which lets AI agents and MCP-compatible clients call a generate_pgp_keys tool exposed by this page. Key generation still happens entirely client-side — no data leaves the browser, even when an AI agent initiates the request."
+                        "text": "Yes. PGPkeygenerator.com supports the WebMCP API (document.modelContext), which lets AI agents and MCP-compatible clients call a generate_pgp_keys tool exposed by this page. Key generation still happens entirely client-side — no data leaves the browser, even when an AI agent initiates the request."
                     }
                 }
             ]
@@ -179,7 +179,7 @@
 
         <h3>9. Can AI agents use this tool?</h3>
 
-        <p>Yes. PGPkeygenerator.com supports the <strong>WebMCP API</strong> (<code>navigator.modelContext</code>),
+        <p>Yes. PGPkeygenerator.com supports the <strong>WebMCP API</strong> (<code>document.modelContext</code>),
             which lets AI agents and MCP-compatible clients call a <code>generate_pgp_keys</code> tool exposed by this
             page. Key generation still happens entirely client-side — no data leaves the browser, even when an AI agent
             initiates the request.</p>

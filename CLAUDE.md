@@ -57,7 +57,7 @@ Errors (worker failure, generation error, invalid email, clipboard failure) are 
 
 ### WebMCP Integration
 
-`app.js` registers a `generate_pgp_keys` MCP tool via `navigator.modelContext` (Chrome Canary WebMCP API). The tool populates the form UI and calls `generateKeys()`, then resolves a Promise via `_mcpPendingResolve`/`_mcpPendingReject` when the worker responds. The registration is guarded so it silently does nothing on unsupported browsers.
+`app.js` registers a `generate_pgp_keys` tool via `document.modelContext.registerTool()` (current WebMCP spec), falling back to the legacy `navigator.modelContext` used by early Chrome Canary builds. The tool declares `title` and `annotations`, populates the form UI and calls `generateKeys()` (which returns `false` on invalid input), then awaits a Promise settled by `settleMcpCall()` via `_mcpPendingResolve`/`_mcpPendingReject` when the worker responds. Concurrent calls are rejected while a generation is in progress, and the `execute` options `signal` cancels a pending call. `registerTool()` returns a Promise in the current spec; rejections are caught and logged. The registration is guarded so it silently does nothing on unsupported browsers.
 
 ### Content Security Policy
 
