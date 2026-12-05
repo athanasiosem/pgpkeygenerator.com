@@ -21,7 +21,7 @@
     --color-error-text: #b34700;
 
     /* Type scale (rem, 16px base) */
-    --font-sans: 'Inter', Helvetica, Arial, sans-serif;
+    --font-sans: Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
     --text-xs: 0.8125rem;   /* 13px: key blocks, inline code */
     --text-sm: 0.875rem;    /* 14px: labels, hints, notices, buttons, footer */
