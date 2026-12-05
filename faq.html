@@ -39,7 +39,7 @@
                     "name": "How does PGPkeygenerator.com work?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "PGPkeygenerator.com is an open-source, client-side tool designed for privacy. It uses OpenPGP.js, a battle-tested open-source JavaScript library, to handle all cryptographic functions. All key generation happens directly in your browser — your private key, passphrase, and personal details never leave your device and are never sent to any server. The source code is publicly auditable on GitHub, and the site uses a strict no-logs policy: no IP tracking, no key storage, no activity monitoring."
+                        "text": "PGPkeygenerator.com creates your keys inside your browser using OpenPGP.js, a widely used open source library for OpenPGP. Your keys, passphrase, name and email never leave your device. There is no server that could receive them. Anyone can read the source code on GitHub and check how it works. The site has no analytics, cookies or trackers, and never stores your keys. The tool also works offline once the page has loaded."
                     }
                 },
                 {
@@ -47,7 +47,7 @@
                     "name": "Is this service free?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. Encryption should be accessible to everyone. The tool is free to use for personal and commercial purposes. Donations are welcome to keep the project alive."
+                        "text": "Yes. It is free for personal and commercial use. If it helped you, you can make a donation to support the project."
                     }
                 },
                 {
@@ -55,15 +55,15 @@
                     "name": "Is it safe to generate PGP keys in a browser?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "We take every precaution (HTTPS, client-side execution), but browser-based cryptography has inherent risks compared to command-line tools. Malicious browser extensions or malware could potentially snoop on the browser window. We recommend using a clean browser profile (incognito/private window) with no extensions enabled to minimize this risk."
+                        "text": "Your keys are created in your browser and the site is served over HTTPS. Still, a browser is a less controlled place than a command-line tool such as GnuPG. Malicious browser extensions or malware on your computer could read what is on the page, so use a private window or a clean browser profile with extensions turned off."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "What happens if I lose my Private Key or Passphrase?",
+                    "name": "What happens if I lose my private key or passphrase?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "PGP is designed to be impossible to break by force. If you lose your Private Key, you will lose access to all messages encrypted with your Public Key. If you forget your Passphrase, your Private Key becomes useless. Because we never store your data, we have no way to help you recover lost keys or passwords."
+                        "text": "Nobody can recover them. PGP is designed so that keys cannot be guessed or broken. If you lose your private key, you can no longer read messages encrypted with your public key. If you forget your passphrase, you can no longer use your private key. This site never sees or stores your keys, so it cannot recover them. Keep backups of your private key and revocation certificate in a safe place."
                     }
                 },
                 {
@@ -71,7 +71,7 @@
                     "name": "How do I generate a key pair?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "1) Choose your algorithm: RSA (legacy compatibility) or ECC (modern, faster, and more secure). 2) Enter the Name and Email you want associated with this key identity. 3) Set a strong passphrase — this encrypts your private key file so that if someone steals the file, they still cannot use it without your password. 4) Click Generate, then download your Public Key, Private Key, and Revocation Certificate. Store them all safely."
+                        "text": "1) Enter your email address. Your name is optional. 2) Choose ECC (recommended, modern and fast) or RSA (for older software). 3) Choose when the key expires, or keep \"Never Expires\". 4) Set a strong passphrase. It encrypts your private key, so a stolen copy is useless without it. 5) Click Generate Keys, then download your public key, private key and revocation certificate. Store them safely."
                     }
                 },
                 {
@@ -79,23 +79,23 @@
                     "name": "Can I use these keys with other software?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. The keys generated here adhere to the OpenPGP standard (RFC 4880/9580) and are fully compatible with email clients (Thunderbird with Enigmail, Outlook with plugins, Apple Mail) and software such as GnuPG (GPG), Kleopatra, GPG4Win, and OpenKeychain."
+                        "text": "Yes. The keys follow the OpenPGP standard (RFC 4880 and RFC 9580), so they work with email clients such as Thunderbird (built-in OpenPGP), Outlook (with a plugin) and Apple Mail (with GPG Suite), and with software such as GnuPG (GPG), Kleopatra, Gpg4win and OpenKeychain."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "Does this tool provide a Revocation Certificate?",
+                    "name": "Does this tool provide a revocation certificate?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. Unlike many other online tools, PGPkeygenerator.com automatically generates a revocation certificate for you alongside your keys. A revocation certificate is a special file used to invalidate your key if your Private Key is ever lost or stolen. Store this file in a separate, secure location (like an offline USB drive). Without it, you cannot warn the PGP network that a compromised key should no longer be trusted."
+                        "text": "Yes. It is created automatically, together with your keys. You use it to cancel your key if your private key is lost or stolen. Store it separately from your private key, for example on an offline USB drive. Without it, you have no way to tell others that the key should no longer be trusted."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "What is WebMCP support and how can my AI agent use it?",
+                    "name": "What is WebMCP, and how can my AI agent use it?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "PGPkeygenerator.com implements the WebMCP API (document.modelContext), an emerging browser standard that allows web pages to expose tools to AI agents and MCP-compatible clients running in the browser. This page registers a generate_pgp_keys tool that any compatible AI agent can call to generate a PGP key pair entirely client-side — no server involved, no data leaves your browser. WebMCP is available in Chrome 149 and later: this site takes part in Chrome's WebMCP origin trial, so no flags or settings are needed. Other browsers do not support WebMCP on this site yet. To test it, install the Model Context Tool Inspector extension, then invoke the generate_pgp_keys tool with an email (and optionally a name)."
+                        "text": "WebMCP (document.modelContext) is a new browser standard that lets web pages offer tools to AI agents running in the browser. This site offers a generate_pgp_keys tool. Your AI agent can call it to create a key pair, and the keys are still generated in your browser, with nothing sent to a server. WebMCP is available in Chrome 149 and later: this site takes part in Chrome's WebMCP origin trial, so no flags or settings are needed. Other browsers do not support WebMCP on this site yet. To test it, install the Model Context Tool Inspector extension, then invoke the generate_pgp_keys tool with an email (and optionally a name)."
                     }
                 }
             ]
@@ -113,11 +113,11 @@
             <li><a href="#how-it-works">How does PGPkeygenerator.com work?</a></li>
             <li><a href="#free">Is this service free?</a></li>
             <li><a href="#safe">Is it safe to generate PGP keys in a browser?</a></li>
-            <li><a href="#lost-key">What happens if I lose my Private Key or Passphrase?</a></li>
+            <li><a href="#lost-key">What happens if I lose my private key or passphrase?</a></li>
             <li><a href="#generate">How do I generate a key pair?</a></li>
             <li><a href="#compatibility">Can I use these keys with other software?</a></li>
-            <li><a href="#revocation">Does this tool provide a Revocation Certificate?</a></li>
-            <li><a href="#webmcp">What is WebMCP support and how can my AI agent use it?</a></li>
+            <li><a href="#revocation">Does this tool provide a revocation certificate?</a></li>
+            <li><a href="#webmcp">What is WebMCP, and how can my AI agent use it?</a></li>
         </ul>
     </div>
 
@@ -125,10 +125,8 @@
 
         <div class="faq-card faq-item" id="how-it-works">
             <h3>How does PGPkeygenerator.com work?</h3>
-            <p>PGPkeygenerator.com is an open-source, client-side tool designed for privacy. We utilize
-                <strong>OpenPGP.js</strong>, a battle-tested open-source JavaScript library, to handle all cryptographic
-                functions.
-            </p>
+            <p>PGPkeygenerator.com creates your keys inside your browser using <strong>OpenPGP.js</strong>, a
+                widely used open source library for OpenPGP.</p>
             <div class="faq-figure" role="img" aria-label="Your browser runs OpenPGP.js, keys are created on your device, and nothing is sent to any server.">
                 <div class="faq-figure-step"><span class="faq-figure-icon"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><rect x="9.5" y="13" width="5" height="4" rx="1"/><path d="M10.5 13v-1.5a1.5 1.5 0 0 1 3 0V13"/></svg></span><span>Your browser runs OpenPGP.js</span></div>
                 <span class="faq-figure-arrow"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
@@ -137,98 +135,92 @@
                 <div class="faq-figure-step"><span class="faq-figure-icon"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.3 1.5A3.3 3.3 0 0 0 7 18z"/><path d="M3 3l18 18"/></svg></span><span>Nothing is sent to any server</span></div>
             </div>
             <ul>
-                <li><strong>100% Client-Side:</strong> All key generation happens directly in your browser. Your private
-                    key, passphrase, and personal details <em>never</em> leave your device and are never sent to our
-                    servers.</li>
-                <li><strong>Audit Our Code:</strong> Because we are open-source, security experts and developers can
-                    inspect our source code on <a href="https://github.com/athanasiosem/pgpkeygenerator.com/"
+                <li><strong>Client-side only:</strong> Your keys, passphrase, name and email <em>never</em> leave your
+                    device. There is no server that could receive them.</li>
+                <li><strong>Open source:</strong> Anyone can read the source code on <a href="https://github.com/athanasiosem/pgpkeygenerator.com/"
                         target="_blank" rel="noopener noreferrer">GitHub</a>
-                    to verify our security claims.</li>
-                <li><strong>No Tracking:</strong> We operate with a strict no-logs policy. We do not track your IP,
-                    store your keys, or monitor your activity.</li>
+                    and check how it works.</li>
+                <li><strong>No tracking:</strong> The site has no analytics, cookies or trackers, and never stores
+                    your keys.</li>
             </ul>
             <div class="faq-alert faq-tip">
-                <strong>💡 Pro Tip:</strong> You can run this tool <strong>offline</strong>. Once the page is loaded,
-                disconnect your internet to generate your keys in a private, isolated environment.
+                <strong>💡 Tip:</strong> The tool works <strong>offline</strong>. Once the page has loaded, you can
+                disconnect from the internet and generate your keys with no connection at all.
             </div>
         </div>
 
         <div class="faq-card faq-item" id="free">
             <h3>Is this service free?</h3>
-            <p>Yes. We believe encryption should be accessible to everyone. The tool is free to use for personal and
-                commercial purposes. If the tool helped you, <a
+            <p>Yes. It is free for personal and commercial use. If it helped you, you can <a
                     href="https://www.paypal.com/donate/?hosted_button_id=64JHJZEC2L98G" target="_blank"
-                    rel="noopener noreferrer">consider donating</a> to keep
-                the project alive.</p>
+                    rel="noopener noreferrer">make a donation</a> to support the project.</p>
         </div>
 
         <div class="faq-card faq-item" id="safe">
             <h3>Is it safe to generate PGP keys in a browser?</h3>
-            <p>While we take every precaution to ensure safety (HTTPS, client-side execution), browser-based
-                cryptography has inherent risks compared to command-line tools.</p>
+            <p>Your keys are created in your browser and the site is served over HTTPS. Still, a browser is a less
+                controlled place than a command-line tool such as GnuPG.</p>
             <ul>
-                <li><strong>The Risk:</strong> Malicious browser extensions or malware on your computer could
-                    potentially snoop on the browser window.</li>
-                <li><strong>The Solution:</strong> We recommend using a clean browser profile (incognito mode/private
-                    window) with no extensions enabled to minimize this risk.</li>
+                <li><strong>The risk:</strong> Malicious browser extensions or malware on your computer could read
+                    what is on the page.</li>
+                <li><strong>What to do:</strong> Use a private window or a clean browser profile with extensions
+                    turned off.</li>
             </ul>
         </div>
 
         <div class="faq-card faq-item" id="lost-key">
-            <h3>What happens if I lose my Private Key or Passphrase?</h3>
-            <p>PGP is designed to be impossible to break by force. This means:</p>
+            <h3>What happens if I lose my private key or passphrase?</h3>
+            <p>Nobody can recover them. PGP is designed so that keys cannot be guessed or broken:</p>
             <ul>
-                <li>If you lose your <strong>Private Key</strong>, you will lose access to all messages encrypted with
-                    your Public Key.</li>
-                <li>If you forget your <strong>Passphrase</strong>, your Private Key becomes useless.</li>
+                <li>If you lose your <strong>private key</strong>, you can no longer read messages encrypted with
+                    your public key.</li>
+                <li>If you forget your <strong>passphrase</strong>, you can no longer use your private key.</li>
             </ul>
             <div class="faq-alert faq-warning">
-                <strong>⚠️ Important:</strong> We cannot recover keys for you. Because we never store your data, we have
-                no way to help you recover lost keys or passwords.
+                <strong>⚠️ Important:</strong> This site never sees or stores your keys, so it cannot recover them.
+                Keep backups of your private key and revocation certificate in a safe place.
             </div>
         </div>
 
         <div class="faq-card faq-item" id="generate">
             <h3>How do I generate a key pair?</h3>
-            <p>PGPkeygenerator.com simplifies the process:</p>
+            <p>Fill in the form on the <a href="/">home page</a>:</p>
             <ol>
-                <li><strong>Algorithm:</strong> Choose RSA (legacy compatibility) or ECC (modern, faster, and more
-                    secure).</li>
-                <li><strong>Details:</strong> Enter the Name and Email you want associated with this key identity.</li>
-                <li><strong>Passphrase:</strong> Set a strong passphrase. This encrypts your private key file so that if
-                    someone steals the file, they still cannot use it without your password.</li>
-                <li><strong>Generate & Download:</strong> Click the button. Once finished, <strong>download your Public
-                        Key, Private Key, and Revocation Certificate.</strong> Store them all safely.</li>
+                <li><strong>Name and email:</strong> Enter your email address. Your name is optional.</li>
+                <li><strong>Key algorithm:</strong> Choose ECC (recommended, modern and fast) or RSA (for older
+                    software).</li>
+                <li><strong>Expiration time:</strong> Choose when the key expires, or keep "Never Expires".</li>
+                <li><strong>Passphrase:</strong> Set a strong passphrase. It encrypts your private key, so a stolen
+                    copy is useless without it.</li>
+                <li><strong>Generate and download:</strong> Click Generate Keys, then download your public key,
+                    private key and revocation certificate. Store them safely.</li>
             </ol>
         </div>
 
         <div class="faq-card faq-item" id="compatibility">
             <h3>Can I use these keys with other software?</h3>
-            <p>Yes. The keys generated here adhere to the OpenPGP standard (RFC 4880/9580). They are fully compatible
-                with:</p>
+            <p>Yes. The keys follow the OpenPGP standard (RFC 4880 and RFC 9580), so they work with:</p>
             <ul>
-                <li><strong>Email Clients:</strong> Thunderbird (Enigmail), Outlook (with plugins), Apple Mail.</li>
-                <li><strong>Software:</strong> GnuPG (GPG), Kleopatra, GPG4Win, and OpenKeychain.</li>
+                <li><strong>Email clients:</strong> Thunderbird (built-in OpenPGP), Outlook (with a plugin) and
+                    Apple Mail (with GPG Suite).</li>
+                <li><strong>Other software:</strong> GnuPG (GPG), Kleopatra, Gpg4win and OpenKeychain.</li>
             </ul>
         </div>
 
         <div class="faq-card faq-item" id="revocation">
-            <h3>Does this tool provide a Revocation Certificate?</h3>
-            <p><strong>Yes.</strong> Unlike many other online tools, PGPkeygenerator.com automatically generates a
-                revocation certificate for you alongside your keys.</p>
-            <p>A revocation certificate is a special file used to invalidate your key if your Private Key is ever lost
-                or stolen. You should store this file in a separate, secure location (like an offline USB drive).
-                Without it, you cannot warn the PGP network that a compromised key should no longer be trusted.</p>
-
+            <h3>Does this tool provide a revocation certificate?</h3>
+            <p><strong>Yes.</strong> It is created automatically, together with your keys.</p>
+            <p>You use it to cancel your key if your private key is lost or stolen. Store it separately from your
+                private key, for example on an offline USB drive. Without it, you have no way to tell others that
+                the key should no longer be trusted.</p>
         </div>
 
         <div class="faq-card faq-item" id="webmcp">
-            <h3>What is WebMCP support and how can my AI agent use it?</h3>
-            <p>PGPkeygenerator.com implements the <strong>WebMCP API</strong> (also known as
-                <code>document.modelContext</code>), an emerging browser standard that allows web pages to expose tools
-                to AI agents and MCP-compatible clients running in the browser.</p>
-            <p>This page registers a <code>generate_pgp_keys</code> tool that any compatible AI agent can call to
-                generate a PGP key pair entirely client-side — no server involved, no data leaves your browser.</p>
+            <h3>What is WebMCP, and how can my AI agent use it?</h3>
+            <p><strong>WebMCP</strong> (<code>document.modelContext</code>) is a new browser standard that lets web
+                pages offer tools to AI agents running in the browser.</p>
+            <p>This site offers a <code>generate_pgp_keys</code> tool. Your AI agent can call it to create a key
+                pair, and the keys are still generated in your browser, with nothing sent to a server.</p>
             <div class="faq-figure" role="img" aria-label="Your AI agent in Chrome calls the generate_pgp_keys tool, and the keys are generated in this page.">
                 <div class="faq-figure-step"><span class="faq-figure-icon"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M10 16.5h4"/></svg></span><span>Your AI agent in Chrome</span></div>
                 <span class="faq-figure-arrow"><svg class="faq-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
