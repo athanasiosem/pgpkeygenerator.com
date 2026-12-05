@@ -135,6 +135,7 @@ code {
 
 .security-banner a {
     margin-left: var(--space-1);
+    white-space: nowrap;
 }
 
 /* Two columns of equal height: the keys card stretches to end exactly where
