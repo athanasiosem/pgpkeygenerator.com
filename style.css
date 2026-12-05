@@ -559,7 +559,8 @@ button:disabled {
 
 .key-details {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    /* Labels take at most 10em (35% on narrow screens); a longer label wraps instead of squeezing the values */
+    grid-template-columns: fit-content(min(10em, 35%)) 1fr;
     gap: var(--space-1) var(--space-4);
     margin: 0 0 var(--space-3) 0;
     font-size: var(--text-sm);

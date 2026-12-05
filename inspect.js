@@ -161,7 +161,7 @@ const renderKey = async (key, index, total) => {
     addDetail(details, "Expires", formatExpiry(expiry));
     addDetail(details, "Used for", formatUsage(primaryUser?.selfCertification.keyFlags?.[0]));
     const canEncrypt = await safely(async () => { await key.getEncryptionKey(); return true; }, false);
-    addDetail(details, "Can encrypt to it", canEncrypt ? "Yes" : "No");
+    addDetail(details, "Can receive encrypted messages", canEncrypt ? "Yes" : "No");
     addDetail(details, "Key version", String(key.keyPacket.version));
     card.append(details);
 
