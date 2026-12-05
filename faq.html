@@ -95,7 +95,7 @@
                     "name": "What is WebMCP support and how can my AI agent use it?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "PGPkeygenerator.com implements the WebMCP API (document.modelContext), an emerging browser standard that allows web pages to expose tools to AI agents and MCP-compatible clients running in the browser. This page registers a generate_pgp_keys tool that any compatible AI agent can call to generate a PGP key pair entirely client-side — no server involved, no data leaves your browser. To test it, enable chrome://flags#webmcp-for-testing in Chrome Canary 146+, install the Model Context Tool Inspector extension, then invoke the generate_pgp_keys tool with an email (and optionally a name)."
+                        "text": "PGPkeygenerator.com implements the WebMCP API (document.modelContext), an emerging browser standard that allows web pages to expose tools to AI agents and MCP-compatible clients running in the browser. This page registers a generate_pgp_keys tool that any compatible AI agent can call to generate a PGP key pair entirely client-side — no server involved, no data leaves your browser. To test it, install the Model Context Tool Inspector extension, then invoke the generate_pgp_keys tool with an email (and optionally a name)."
                     }
                 }
             ]
@@ -228,8 +228,7 @@
                     (default).</li>
             </ul>
             <div class="faq-alert faq-tip">
-                <strong>💡 How to test it:</strong> Enable <code>chrome://flags#webmcp-for-testing</code> in
-                <strong>Chrome Canary 146+</strong>, then install the
+                <strong>💡 How to test it:</strong> Install the
                 <a href="https://chromewebstore.google.com/detail/webmcp-model-context-tool/gbpdfapgefenggkahomfgkhfehlcenpd" target="_blank"
                     rel="noopener noreferrer">Model Context Tool Inspector</a>
                 extension. Open this site and invoke the <code>generate_pgp_keys</code> tool with
