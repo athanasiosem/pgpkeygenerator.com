@@ -24,7 +24,7 @@ Run tests with:
 npm test
 ```
 
-Playwright browser tests — 10 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, and the clipboard hint. All run against a local static server (`npx serve`). No build steps or lint commands.
+Playwright browser tests — 12 tests covering ECC/RSA key generation, keyless generation, error display (invalid and empty email), button state, error clearing, error clearing on email input, the no-passphrase warning, the clipboard hint, and the key inspector (valid key and non-key input). All run against a local static server (`npx serve`). No build steps or lint commands.
 
 ## Architecture
 
@@ -36,6 +36,7 @@ The site is intentionally minimal with no framework or bundler:
 - **`openpgp.min.js`** — Vendored OpenPGP.js v6.3.3. To upgrade, download the new minified build from jsDelivr and replace this file.
 - **`style.css`** — Shared stylesheet used by all pages. Two-column flexbox layout via `#main-content` wrapper (`flex: 1` each side), stacks to single column on mobile via `@media (max-width: 768px)`.
 - **`faq.html`** — FAQ page, with a short WebMCP answer that links to `webmcp.html`.
+- **`inspect-key.html`** + **`inspect.js`** — Inspect a public key: paste or open a key (armored or binary) and see its user IDs, fingerprint, key ID, algorithm, dates, status (valid, expired, revoked), usage and subkeys. Loads `openpgp.min.js` directly on the page (no worker; parsing is fast). Builds results with `textContent` only, never `innerHTML`. Private keys are converted to public before display, with a warning.
 - **`webmcp.html`** — WebMCP tool page for developers: how it works, browser support, tool parameters and how to test it. Keep its parameter list in step with the `inputSchema` in `app.js`.
 - **`about-pgp-encryption.html`** — Educational page about PGP encryption.
 

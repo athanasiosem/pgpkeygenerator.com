@@ -344,7 +344,8 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.download-button {
+.download-button,
+.primary-button {
     background-color: var(--color-text);
     color: #ffffff;
 }
@@ -360,6 +361,7 @@ button:disabled {
 
 .copy-button:hover,
 .download-button:hover,
+.primary-button:hover,
 #generate-keys-button:hover {
     text-decoration: underline;
 }
@@ -517,6 +519,55 @@ button:disabled {
     align-items: center;
     padding-bottom: var(--space-5);
     color: var(--color-muted);
+}
+
+/* ==========================================================================
+   Inspect key page
+   ========================================================================== */
+#inspect-form .form-title {
+    display: block;
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+.key-status {
+    font-weight: var(--weight-semibold);
+}
+
+/* Problems (expired, revoked, not valid) use the error colour; valid keys
+   keep the normal text colour and rely on the ✅. */
+.key-status-expired,
+.key-status-revoked,
+.key-status-invalid {
+    color: var(--color-error-text);
+}
+
+.key-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-1) var(--space-4);
+    margin: 0 0 var(--space-3) 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+}
+
+.key-details dt {
+    color: var(--color-muted);
+}
+
+.key-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.key-mono {
+    font-family: var(--font-mono);
+}
+
+.key-subkey {
+    padding: var(--space-3);
+    background-color: var(--color-inset);
+    border-radius: var(--radius-small);
 }
 
 /* ==========================================================================

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>PGPkeygenerator.com - Inspect a PGP public key</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Athanasios Emmanouilidis">
+    <meta name="keywords"
+        content="PGP, public key, inspect PGP key, PGP key info, fingerprint, key ID, OpenPGP, key expiration, revoked key">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#cccccc">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description"
+        content="Paste a PGP public key to see who it belongs to, its fingerprint, algorithm, expiration date and whether it is revoked. The key never leaves your browser.">
+
+    <meta property="og:title" content="PGPkeygenerator.com - Inspect a PGP public key">
+    <meta property="og:description"
+        content="See who a PGP public key belongs to, its fingerprint, algorithm and whether it is still valid. Runs entirely in your browser.">
+    <meta property="og:url" content="https://pgpkeygenerator.com/inspect-key">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:title" content="PGPkeygenerator.com - Inspect a PGP public key">
+    <meta name="twitter:description"
+        content="See who a PGP public key belongs to, its fingerprint, algorithm and whether it is still valid. Runs entirely in your browser.">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="openpgp.min.js" defer></script>
+    <script src="inspect.js" defer></script>
+</head>
+
+<body class="reading-page">
+
+    <div id="title-holder" class="page-header">
+        <p class="page-header-site"><a href="/">🔑 PGPkeygenerator.com</a></p>
+        <h1>Inspect a PGP public key</h1>
+        <p>Paste a public key to see who it belongs to, its fingerprint, its algorithm and whether it is still
+            valid. The key is read in your browser and never leaves your device.</p>
+    </div>
+
+    <div class="faq-card" id="inspect-form">
+        <label class="form-title" for="key-input">Public key</label>
+        <textarea id="key-input" rows="8" spellcheck="false" autocomplete="off"
+            placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"></textarea>
+        <input type="file" id="key-file" accept=".asc,.gpg,.pgp,.key,.pub,.txt" hidden>
+        <div class="button-holder">
+            <button type="button" id="inspect-key-button" class="primary-button">Inspect key</button>
+            <button type="button" id="open-file-button">Open a file</button>
+        </div>
+        <div id="error-message" role="alert" hidden></div>
+    </div>
+
+    <div id="key-results" aria-live="polite"></div>
+
+    <footer id="copyright-holder">Copyright 2026 · <a href="https://emman.dev" target="_blank"
+            rel="noopener noreferrer">Athanasios Emmanouilidis</a> · Questions or issues?
+        <a href="mailto:a@emman.dev">Contact the author</a></footer>
+
+</body>
+
+</html>

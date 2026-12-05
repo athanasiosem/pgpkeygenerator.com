@@ -115,6 +115,33 @@ test.describe('PGP Key Generation', () => {
         await expect(hint).toHaveText('Keep this secret. Never share it with anyone.');
     });
 
+    test('inspects a generated public key', async ({ page }) => {
+        await page.fill('#options-name', 'Test User');
+        await page.fill('#options-email', 'test@example.com');
+        await page.click('#generate-keys-button');
+        await expect(page.locator('#public-key-textarea')).not.toHaveValue('', { timeout: 30000 });
+        const publicKey = await page.inputValue('#public-key-textarea');
+
+        await page.goto('/inspect-key.html');
+        await page.fill('#key-input', publicKey);
+        await page.click('#inspect-key-button');
+
+        const card = page.locator('.key-card');
+        await expect(card.locator('h2')).toHaveText('Test User <test@example.com>');
+        await expect(card.locator('.key-status')).toHaveText('✅ Valid');
+        await expect(card).toContainText('EdDSA (Ed25519)');
+        await expect(card).toContainText('ECDH (Curve25519)');
+    });
+
+    test('shows error when inspecting something that is not a key', async ({ page }) => {
+        await page.goto('/inspect-key.html');
+        await page.fill('#key-input', 'hello world');
+        await page.click('#inspect-key-button');
+
+        await expect(page.locator('#error-message')).toContainText("This doesn't look like a PGP key");
+        await expect(page.locator('.key-card')).toHaveCount(0);
+    });
+
     test('shows the clipboard hint only after copying the private key', async ({ page, context }) => {
         await context.grantPermissions(['clipboard-read', 'clipboard-write']);
         const clipboardHint = page.locator('#clipboard-hint');
