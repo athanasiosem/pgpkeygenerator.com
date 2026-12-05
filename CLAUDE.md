@@ -71,4 +71,4 @@ Note: `.netlifyignore` only suppresses build triggers — it does NOT block file
 
 ### Security Headers
 
-`_headers` (Netlify) applies to all routes: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `Permissions-Policy` disabling geolocation, camera, and microphone.
+`_headers` (Netlify) applies to all routes: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `Permissions-Policy` disabling geolocation, camera, and microphone. It also sends an `Origin-Trial` header carrying the Chrome WebMCP origin-trial token (registered for `https://pgpkeygenerator.com` incl. subdomains, first-party only). The token expires 2027-03-30 — renew it in the Chrome Origin Trials console and replace the header value before then.
