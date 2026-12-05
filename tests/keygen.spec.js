@@ -208,6 +208,16 @@ test.describe('PGP Key Generation', () => {
         expect(errors).toEqual([]);
     });
 
+    test('FAQ shows the OpenPGP.js version actually in use', async ({ page }) => {
+        await page.goto('/inspect-key.html');
+        const libraryVersion = await page.evaluate(() => openpgp.config.versionString.replace('OpenPGP.js ', ''));
+
+        await page.goto('/faq.html');
+        await expect(page.locator('#openpgp-version')).toHaveText(libraryVersion);
+        const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+        expect(jsonLd).toContain(`OpenPGP.js version ${libraryVersion}`);
+    });
+
     test('shows error when inspecting something that is not a key', async ({ page }) => {
         await page.goto('/inspect-key.html');
         await page.fill('#key-input', 'hello world');
