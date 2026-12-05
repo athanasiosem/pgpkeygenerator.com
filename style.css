@@ -84,6 +84,13 @@ a:visited {
     color: var(--color-text);
 }
 
+/* One clear keyboard focus ring everywhere. The offset keeps it visible
+   around the dark buttons. */
+:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
 code {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
@@ -477,20 +484,6 @@ button:disabled {
     margin-top: var(--space-4);
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
-}
-
-#copyright-holder p {
-    margin: 0;
-}
-
-/* Links to every page; the current page is shown in bold without underline. */
-.footer-nav {
-    margin-bottom: var(--space-1);
-}
-
-.footer-nav a[aria-current="page"] {
-    font-weight: var(--weight-semibold);
-    text-decoration: none;
 }
 
 /* ==========================================================================

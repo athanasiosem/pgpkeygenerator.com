@@ -70,13 +70,25 @@ const keyAlgorithmChanged = (element) => {
     }
 };
 
+// Disabling the focused Generate button makes the browser drop focus, so
+// remember whether it had focus and give it back when generation finishes.
+let generateButtonHadFocus = false;
+
+const resetGenerateButton = () => {
+    buttonGenerateKeys.disabled = false;
+    buttonGenerateKeys.innerText = "Generate keys";
+    if (generateButtonHadFocus) {
+        generateButtonHadFocus = false;
+        buttonGenerateKeys.focus({ preventScroll: true });
+    }
+};
+
 const worker = new Worker("worker.js");
 
 worker.onerror = (error) => {
     console.error("Worker error:", error);
     showError("An error occurred with the background worker. Please reload the page.");
-    buttonGenerateKeys.disabled = false;
-    buttonGenerateKeys.innerText = "Generate keys";
+    resetGenerateButton();
     settleMcpCall(new Error("An error occurred with the background worker."));
 };
 
@@ -105,8 +117,7 @@ worker.onmessage = async function handleMessageFromMain(msg) {
         } else {
             showError("Error generating keys: " + msg.data.error);
         }
-        buttonGenerateKeys.disabled = false;
-        buttonGenerateKeys.innerText = "Generate keys";
+        resetGenerateButton();
         return;
     }
 
@@ -122,9 +133,6 @@ worker.onmessage = async function handleMessageFromMain(msg) {
     downloadPublicKeyButton.classList.add("download-button");
     downloadRevocationCertificateButton.classList.add("download-button");
 
-    buttonGenerateKeys.disabled = false;
-    buttonGenerateKeys.innerText = "Generate keys";
-
     copyPrivateKeyButton.disabled = false;
     copyPublicKeyButton.disabled = false;
     copyRevocationCertificateButton.disabled = false;
@@ -136,6 +144,8 @@ worker.onmessage = async function handleMessageFromMain(msg) {
     privateKeyTextarea.disabled = false;
     publicKeyTextarea.disabled = false;
     revocationCertificateTextarea.disabled = false;
+
+    resetGenerateButton();
 
     // Resolve MCP tool call if one is pending
     settleMcpCall({
@@ -176,6 +186,7 @@ const generateKeys = () => {
     downloadPublicKeyButton.classList.remove("download-button");
     downloadRevocationCertificateButton.classList.remove("download-button");
 
+    generateButtonHadFocus = document.activeElement === buttonGenerateKeys;
     buttonGenerateKeys.disabled = true;
     buttonGenerateKeys.innerText = "Generating...";
 
