@@ -220,6 +220,11 @@ button {
     margin-bottom: 5px;
 }
 
+.faq-item h3::before {
+    content: "\2022";
+    margin-right: 10px;
+}
+
 /* FAQ icons and figures */
 .faq-svg {
     display: block;
