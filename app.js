@@ -20,6 +20,7 @@ const downloadPublicKeyButton = document.querySelector("#download-public-key-but
 const downloadRevocationCertificateButton = document.querySelector("#download-revocation-certificate-button");
 const errorMessage = document.querySelector("#error-message");
 const privateKeyHint = document.querySelector("#private-key-hint");
+const clipboardHint = document.querySelector("#clipboard-hint");
 
 // The private key hint warns when the key was generated without a passphrase.
 const PRIVATE_KEY_HINT = "Keep this secret. Never share it with anyone.";
@@ -58,6 +59,7 @@ const copyToClipboard = (element) => {
     navigator.clipboard.writeText(textarea.value).then(() => {
         const originalText = element.innerText;
         element.innerText = "Copied!";
+        if (element === copyPrivateKeyButton) clipboardHint.hidden = false;
         setTimeout(() => {
             element.innerText = originalText;
         }, 2000);
@@ -188,6 +190,7 @@ const generateKeys = () => {
     clearError();
 
     generatingWithPassphrase = optionsPassphraseValue !== "";
+    clipboardHint.hidden = true;
 
     copyPrivateKeyButton.classList.remove("copy-button");
     copyPublicKeyButton.classList.remove("copy-button");

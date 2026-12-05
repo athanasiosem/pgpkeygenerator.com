@@ -283,8 +283,19 @@ code {
 
 .button-holder {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2);
     margin: var(--space-2) 0 0 0;
+}
+
+/* Shown under the private key buttons after the private key is copied */
+.clipboard-hint {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.clipboard-hint[hidden] {
+    display: none;
 }
 
 textarea {

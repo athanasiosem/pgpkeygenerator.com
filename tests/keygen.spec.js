@@ -106,4 +106,23 @@ test.describe('PGP Key Generation', () => {
         await expect(hint).toHaveText('Keep this secret. Never share it with anyone.');
     });
 
+    test('shows the clipboard hint only after copying the private key', async ({ page, context }) => {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+        const clipboardHint = page.locator('#clipboard-hint');
+
+        await page.fill('#options-email', 'test@example.com');
+        await page.click('#generate-keys-button');
+        await expect(page.locator('#private-key-textarea')).not.toHaveValue('', { timeout: 30000 });
+
+        await page.click('#copy-public-key-button');
+        await expect(page.locator('#copy-public-key-button')).toHaveText('Copied!');
+        await expect(clipboardHint).toBeHidden();
+
+        await page.click('#copy-private-key-button');
+        await expect(clipboardHint).toBeVisible();
+
+        await page.click('#generate-keys-button');
+        await expect(clipboardHint).toBeHidden();
+    });
+
 });
