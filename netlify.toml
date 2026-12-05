@@ -1,5 +1,48 @@
+# Repo files that are not part of the website: answer 404 instead of serving them.
 [[redirects]]
   from = "/CLAUDE.md"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/SECURITY.md"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/LICENSE"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CODE_OF_CONDUCT.md"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/playwright.config.js"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tests/*"
   to = "/"
   status = 404
   force = true

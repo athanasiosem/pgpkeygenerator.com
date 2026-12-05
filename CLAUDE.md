@@ -69,7 +69,7 @@ The CSP is sent as a `Content-Security-Policy` header from `_headers`, so it cov
 
 ### Deployment Exclusions
 
-`CLAUDE.md` is blocked from public access via a `netlify.toml` redirect rule (`force = true`, status 404). It exists in the repo for Claude Code only but is not publicly served.
+Repo files that are not part of the website (`CLAUDE.md`, `README.md`, `SECURITY.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `package.json`, `playwright.config.js` and `tests/*`) are blocked from public access via `netlify.toml` redirect rules (`force = true`, status 404). Add a rule there for any new non-website file in the repo root. `_headers` and `netlify.toml` are never served by Netlify.
 
 Note: `.netlifyignore` only suppresses build triggers — it does NOT block files from being served. Use `netlify.toml` redirects for access control.
 
