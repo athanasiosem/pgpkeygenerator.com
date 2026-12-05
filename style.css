@@ -6,6 +6,7 @@
     /* Colours */
     --color-text: #272727;
     --color-muted: #5c5c5c;
+    --color-link: #0645ad;  /* 5.3:1 on the page grey, 7.2:1 on cards */
     --color-page: #cccccc;
     --color-page-dots: #b5b5b5;
     --color-card: #ececec;
@@ -79,9 +80,12 @@ h4 {
     font-weight: var(--weight-bold);
 }
 
+/* Every link is blue, including visited, hovered and active ones. */
 a,
-a:visited {
-    color: var(--color-text);
+a:visited,
+a:hover,
+a:active {
+    color: var(--color-link);
 }
 
 /* One clear keyboard focus ring everywhere. The offset keeps it visible
