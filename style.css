@@ -230,11 +230,74 @@ button {
 
 .faq-card {
     background-color: #efefef;
-    padding: 15px;
-    margin: 20px 0px;
+    padding: 20px 24px;
+    margin: 16px 0px;
     border-radius: 15px;
     border: 1px solid #272727;
     box-shadow: 4px 4px;
+}
+
+/* Minimal typography inside FAQ cards: one consistent vertical rhythm */
+#faq-holder.faq-cards p {
+    margin: 0 0 12px 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+#faq-holder.faq-cards ul,
+#faq-holder.faq-cards ol {
+    margin: 0 0 12px 0;
+    padding-left: 22px;
+}
+
+#faq-holder.faq-cards li {
+    padding: 2px 0;
+    line-height: 1.6;
+}
+
+#faq-holder.faq-cards .faq-card> :last-child {
+    margin-bottom: 0;
+}
+
+#faq-holder.faq-cards h3 {
+    font-size: 1.15em;
+    margin: 0 0 12px 0;
+}
+
+#faq-holder.faq-cards h4 {
+    font-size: 1em;
+    margin: 20px 0 8px 0;
+}
+
+#faq-holder.faq-cards code {
+    font-size: 0.9em;
+    background-color: #e0e0e0;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+#faq-holder.faq-cards .faq-alert {
+    background-color: #ffffff;
+    color: inherit;
+    border-left-width: 3px;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 0 0 12px 0;
+}
+
+#faq-holder.faq-cards .faq-alert code {
+    background-color: #efefef;
+}
+
+#faq-holder.faq-cards .faq-figure {
+    margin: 0 0 12px 0;
+    border-color: #d0d0d0;
+    border-radius: 10px;
+}
+
+#faq-holder.faq-cards .faq-figure-icon {
+    background-color: #ffffff;
+    border-color: #d0d0d0;
 }
 
 /* FAQ icons and figures */
