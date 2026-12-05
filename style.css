@@ -221,24 +221,6 @@ button {
 }
 
 /* FAQ icons and figures */
-.faq-item h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.faq-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: #272727;
-    color: #ffffff;
-}
-
 .faq-svg {
     display: block;
 }
