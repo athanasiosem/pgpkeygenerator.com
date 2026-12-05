@@ -216,13 +216,25 @@ button {
 }
 
 .faq-item h3 {
-    margin-top: 25px;
+    margin-top: 0;
     margin-bottom: 5px;
 }
 
-.faq-item h3::before {
-    content: "\2022";
-    margin-right: 10px;
+/* FAQ page: each question in its own card */
+#faq-holder.faq-cards {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.faq-card {
+    background-color: #efefef;
+    padding: 15px;
+    margin: 20px 0px;
+    border-radius: 15px;
+    border: 1px solid #272727;
+    box-shadow: 4px 4px;
 }
 
 /* FAQ icons and figures */

@@ -111,11 +111,13 @@
                 PGPkeygenerator.com</a></h1>
     </div>
 
-    <div id="faq-holder">
+    <div id="faq-holder" class="faq-cards">
 
-        <h2 style="font-size: 40px;text-align: center;margin-top: 10px;">Frequently Asked Questions (FAQ)</h2>
+        <div class="faq-card">
+            <h2 style="font-size: 40px;text-align: center;margin: 0;">Frequently Asked Questions (FAQ)</h2>
+        </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>How does PGPKeygenerator.com work?</h3>
             <p>PGPKeygenerator.com is an open-source, client-side tool designed for privacy. We utilize
                 <strong>OpenPGP.js</strong>, a battle-tested open-source JavaScript library, to handle all cryptographic
@@ -145,7 +147,7 @@
             </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>Is this service free?</h3>
             <p>Yes. We believe encryption should be accessible to everyone. The tool is free to use for personal and
                 commercial purposes. If the tool helped you, <a
@@ -154,7 +156,7 @@
                 the project alive.</p>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>Is it safe to generate PGP keys in a browser?</h3>
             <p>While we take every precaution to ensure safety (HTTPS, client-side execution), browser-based
                 cryptography has inherent risks compared to command-line tools.</p>
@@ -166,7 +168,7 @@
             </ul>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>What happens if I lose my Private Key or Passphrase?</h3>
             <p>PGP is designed to be impossible to break by force. This means:</p>
             <ul>
@@ -180,7 +182,7 @@
             </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>How do I generate a key pair?</h3>
             <p>PGPKeygenerator.com simplifies the process:</p>
             <ol>
@@ -194,7 +196,7 @@
             </ol>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>Can I use these keys with other software?</h3>
             <p>Yes. The keys generated here adhere to the OpenPGP standard (RFC 4880/9580). They are fully compatible
                 with:</p>
@@ -204,7 +206,7 @@
             </ul>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-card faq-item">
             <h3>Does this tool provide a Revocation Certificate?</h3>
             <p><strong>Yes.</strong> Unlike many other online tools, PGPKeygenerator.com automatically generates a
                 revocation certificate for you alongside your keys.</p>
@@ -214,7 +216,7 @@
 
         </div>
 
-        <div class="faq-item" id="webmcp">
+        <div class="faq-card faq-item" id="webmcp">
             <h3>What is WebMCP support and how can my AI agent use it?</h3>
             <p>PGPkeygenerator.com implements the <strong>WebMCP API</strong> (also known as
                 <code>document.modelContext</code>), an emerging browser standard that allows web pages to expose tools
@@ -257,10 +259,10 @@
             </div>
         </div>
 
-        <hr>
-
-        <p>If you have any further questions or encounter issues, please <a href="mailto:a@emman.dev">contact the
-                author</a> for assistance.</p>
+        <div class="faq-card">
+            <p>If you have any further questions or encounter issues, please <a href="mailto:a@emman.dev">contact the
+                    author</a> for assistance.</p>
+        </div>
 
     </div>
 
